@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "gen_ai_tool_name": "lookup_policy"
+        },
+        "value": [
+          1797670710,
+          "1.0118368042146375"
+        ]
+      },
+      {
+        "metric": {
+          "gen_ai_tool_name": "lookup_pricing"
+        },
+        "value": [
+          1797670710,
+          "1.006610667120869"
+        ]
+      },
+      {
+        "metric": {
+          "gen_ai_tool_name": "create_ticket"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "result": "ok"
+        },
+        "value": [
+          1797670710,
+          "101.37660555625719"
+        ]
+      },
+      {
+        "metric": {
+          "result": "empty"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "result": "low_relevance"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      }
+    ]
+  }
+}

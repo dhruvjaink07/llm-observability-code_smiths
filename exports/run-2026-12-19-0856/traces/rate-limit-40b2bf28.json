@@ -1,0 +1,120 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "539bf62f-93cd-4d93-9500-c445e5e2b448"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "QLK/KIV7IOaRyLpmn6NQUg==",
+              "spanId": "VGWqS7grU9c=",
+              "name": "POST /ask",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797670583478798552",
+              "endTimeUnixNano": "1797670583480941039",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "rate_limited"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "429"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/ask"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

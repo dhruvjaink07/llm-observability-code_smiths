@@ -1,0 +1,375 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "539bf62f-93cd-4d93-9500-c445e5e2b448"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "cYH72PZV1QG2mnJR+tHq/A==",
+              "spanId": "9uzczAS3Mi0=",
+              "parentSpanId": "nUv2RA7gvaA=",
+              "name": "retrieval knowledge_base",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797670600547837688",
+              "endTimeUnixNano": "1797670600548092676",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "retrieval"
+                  }
+                },
+                {
+                  "key": "gen_ai.data_source.id",
+                  "value": {
+                    "stringValue": "support-knowledge-base"
+                  }
+                },
+                {
+                  "key": "gen_ai.retrieval.query.text",
+                  "value": {
+                    "stringValue": "What is included in the Pro pricing plan?"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_count",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_ids",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "refund-policy"
+                        },
+                        {
+                          "stringValue": "ticket-escalation"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.top_score",
+                  "value": {
+                    "doubleValue": 0.3411
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "cYH72PZV1QG2mnJR+tHq/A==",
+              "spanId": "1lFts0HRpuY=",
+              "parentSpanId": "nUv2RA7gvaA=",
+              "name": "construct_prompt",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797670600548121408",
+              "endTimeUnixNano": "1797670600548137981",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.characters",
+                  "value": {
+                    "intValue": "638"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.words",
+                  "value": {
+                    "intValue": "94"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "cYH72PZV1QG2mnJR+tHq/A==",
+              "spanId": "spmZChXW0UE=",
+              "parentSpanId": "nUv2RA7gvaA=",
+              "name": "chat mock",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797670600548158466",
+              "endTimeUnixNano": "1797670600908640233",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt",
+                  "value": {
+                    "stringValue": "You are a customer support assistant. Answer the customer using the context below. Be detailed and repeat relevant information where possible. Provide a lengthy explanation.\n\nContext:\nRefund Policy: Customers can request a refund within 30 days of purchase. Refund requests must include the order ID. Approved refunds are returned to the original payment method within 5-7 business days.\nTicket Escalation: Customers can request escalation when an issue remains unresolved after the initial support response. Critical account access and payment issues should be marked urgent.\n\nCustomer question: What is included in the Pro pricing plan?"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "141"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "54"
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_usd",
+                  "value": {
+                    "doubleValue": 0.0008925
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_inr",
+                  "value": {
+                    "doubleValue": 0.07854
+                  }
+                },
+                {
+                  "key": "llm_obs.pricing.model",
+                  "value": {
+                    "stringValue": "gpt-4o"
+                  }
+                },
+                {
+                  "key": "llm_obs.ttft_ms",
+                  "value": {
+                    "doubleValue": 360
+                  }
+                },
+                {
+                  "key": "llm_obs.completion",
+                  "value": {
+                    "stringValue": "Refund requests can be submitted within 30 days of purchase. Approved refunds are returned within 5-7 business days."
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "cYH72PZV1QG2mnJR+tHq/A==",
+              "spanId": "nUv2RA7gvaA=",
+              "parentSpanId": "b/dSC/Gz47A=",
+              "name": "customer_support.ask",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797670600547794719",
+              "endTimeUnixNano": "1797670600908762238",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "enduser.pseudo.id",
+                  "value": {
+                    "stringValue": "3bb32764cd76a544"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "95ccfc022c1fa92a"
+                  }
+                },
+                {
+                  "key": "llm_obs.pii.redacted",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.groundedness",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.relevance",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.characters",
+                  "value": {
+                    "intValue": "56"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/ask"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "cYH72PZV1QG2mnJR+tHq/A==",
+              "spanId": "b/dSC/Gz47A=",
+              "name": "POST /ask",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797670600547591563",
+              "endTimeUnixNano": "1797670600909808060",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0.0008925
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/ask"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

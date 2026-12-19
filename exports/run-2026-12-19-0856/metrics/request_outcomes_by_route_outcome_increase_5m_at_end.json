@@ -1,0 +1,218 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "ok"
+        },
+        "value": [
+          1797670710,
+          "31.744189618625988"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "empty_answer"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "no_answer"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "ungrounded"
+        },
+        "value": [
+          1797670710,
+          "3.072018350189612"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "rate_limited"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "client_error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/ask",
+          "outcome": "error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "ok"
+        },
+        "value": [
+          1797670710,
+          "28.67217126843638"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "empty_answer"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "no_answer"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "ungrounded"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "rate_limited"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "client_error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag",
+          "outcome": "error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "ok"
+        },
+        "value": [
+          1797670710,
+          "32.76819573535586"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "empty_answer"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "no_answer"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "ungrounded"
+        },
+        "value": [
+          1797670710,
+          "2.0480122334597413"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "rate_limited"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "client_error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent",
+          "outcome": "error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      }
+    ]
+  }
+}

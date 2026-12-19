@@ -1,0 +1,1004 @@
+[
+  {
+    "id": 1,
+    "uid": "cs-app-down",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "availability",
+    "title": "Assistant is down",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "max(max_over_time(httpcheck_status{http_status_class=\"2xx\"}[45s]))",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  1
+                ],
+                "type": "lt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "Alerting",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Check the container first: docker compose ps, then docker compose logs demo-app.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "The customer-support assistant does not answer its health check.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "30s",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 2,
+    "uid": "cs-hard-errors",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "availability",
+    "title": "High HTTP 5xx rate",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"error\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"error\"}[5m])) >= 3)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0.05
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Open the traces link: the red span is the failing stage.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20detected_level%3D%5C%22error%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "{{ $values.A.Value | humanizePercentage }} of AI requests are failing with HTTP 5xx.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3E%3D%20500%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 3,
+    "uid": "cs-rate-limit",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "availability",
+    "title": "HTTP 429 burst",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"rate_limited\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"rate_limited\"}[5m])) >= 3)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0.1
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Requests are refused before the pipeline starts. Check for a traffic spike, then the rate limit or provider quota.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D%5C%22rate_limited%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "{{ $values.A.Value | humanizePercentage }} of AI requests are rejected with HTTP 429.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3D%20429%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 4,
+    "uid": "cs-slo-burn",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "availability",
+    "title": "Good-answer SLO is burning fast",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(((1 - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"ok\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) / 0.05) and on() (((1 - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"ok\"}[30m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[30m]))) / 0.05) > 6)) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m])) >= 10)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  6
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Covers hard and silent failures together, on both the 5-minute and 30-minute windows. See \"Request outcomes\" for the cause.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20outcome%21%3D%5C%22ok%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "The good-answer error budget (5%) is being spent {{ $values.A.Value | printf \"%.1f\" }} times too fast.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 5,
+    "uid": "cs-latency",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "latency",
+    "title": "Slow requests (p95)",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket{service_name=\"customer-support-demo\", http_route=~\"/ask|/rag|/agent\"}[5m]))) and on(http_route) (sum by (http_route) (increase(http_server_request_duration_seconds_count{service_name=\"customer-support-demo\"}[5m])) >= 10)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  1.5
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Open a slow trace and find the longest span: retrieval, MCP tool or LLM.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "p95 latency on {{ $labels.http_route }} is {{ $values.A.Value | printf \"%.2f\" }}s.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 6,
+    "uid": "cs-slow-retrieval",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "latency",
+    "title": "Slow RAG retrieval",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(histogram_quantile(0.95, sum by (le) (rate(llm_obs_retrieval_duration_seconds_bucket{service_name=\"customer-support-demo\"}[5m])))) and on() (sum(increase(llm_obs_retrieval_duration_seconds_count{service_name=\"customer-support-demo\"}[5m])) >= 5)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  1
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "The LLM and tools are not the cause. Check the knowledge-base store.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "p95 knowledge-base retrieval takes {{ $values.A.Value | printf \"%.2f\" }}s; it is normally a few milliseconds.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 10,
+    "uid": "cs-v2-cost",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "prompt-drift",
+    "title": "Prompt v2 cost regression",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "((sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m]))) / (sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) >= 5)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  2
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Compare tokens per request in \"Prompt version comparison\". Roll back to v1 if the extra cost buys no quality.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "Prompt v2 costs {{ $values.A.Value | printf \"%.1f\" }} times as much per request as v1.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.request.cost_usd%20%3E%200.0006%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 11,
+    "uid": "cs-v2-quality",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "prompt-drift",
+    "title": "Prompt v2 quality regression",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\", prompt_version=\"v2\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\", prompt_version=\"v1\"}[1h])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) >= 5)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0.2
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "The answers are HTTP 200. Roll the prompt back to v1.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "The bad-answer rate of prompt v2 is {{ $values.A.Value | humanizePercentage }} of requests higher than that of v1.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 7,
+    "uid": "cs-silent-failures",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "quality",
+    "title": "Silent failures (HTTP 200 with a bad answer)",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"ok|empty_answer|no_answer|ungrounded\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\"}[5m])) >= 3)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0.2
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "HTTP metrics look healthy. The llm_obs.outcome attribute on each trace says which failure it is.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "{{ $values.A.Value | humanizePercentage }} of successful responses are empty, refuse to answer or are not backed by the documents.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 8,
+    "uid": "cs-poor-retrieval",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "quality",
+    "title": "Poor retrieval quality",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\", result!=\"ok\"}[5m])) / sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\", result!=\"ok\"}[5m])) >= 3)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0.2
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Compare the question with llm_obs.retrieval.document_ids on the retrieval span. Check the index and its embeddings.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "{{ $values.A.Value | humanizePercentage }} of retrievals return nothing or off-topic documents.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20span.llm_obs.retrieval.result%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 9,
+    "uid": "cs-mcp-loop",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "quality",
+    "title": "Runaway MCP retry loop",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "sum by (gen_ai_tool_name) (increase(llm_obs_mcp_retry_loops_total{service_name=\"customer-support-demo\"}[5m]))",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  1.5
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry logic.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "Requests keep calling {{ $labels.gen_ai_tool_name }} with identical arguments.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 12,
+    "uid": "cs-pii-leak",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "telemetry-hygiene",
+    "title": "Raw PII found in logs",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "instant",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "loki",
+        "model": {
+          "expr": "sum(count_over_time({service_name=~\"customer-support.*\"} | line_format \"{{__line__}} {{.question}}\" |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|\\b[A-Z]{5}[0-9]{4}[A-Z]\\b|\\+[0-9][0-9 ().-]{8,16}[0-9]` [5m])) or vector(0)",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "queryType": "instant",
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Both redaction layers missed a format. Add it to sdk/llm_obs/redaction.py and otelcol-config.yaml.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C~%20%60%5BA-Za-z0-9._%25%2B-%5D%2B%40%5BA-Za-z0-9.-%5D%2B%5C%5C.%5BA-Za-z%5D%7B2%2C%7D%7C%5C%5Cb%5BA-Z%5D%7B5%7D%5B0-9%5D%7B4%7D%5BA-Z%5D%5C%5Cb%7C%5C%5C%2B%5B0-9%5D%5B0-9%20%28%29.-%5D%7B8%2C16%7D%5B0-9%5D%60%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "{{ $values.A.Value | printf \"%.0f\" }} log lines contain an unmasked email, phone number or PAN.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20span.llm_obs.pii.redacted%20%3E%200%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "critical"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "0s",
+    "keep_firing_for": "0s"
+  },
+  {
+    "id": 13,
+    "uid": "cs-telemetry-loss",
+    "orgID": 1,
+    "folderUID": "bg7q8a0sz0ruoa",
+    "ruleGroup": "telemetry-hygiene",
+    "title": "Collector is losing spans",
+    "condition": "B",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "prometheus",
+        "model": {
+          "expr": "(sum(increase(otelcol_receiver_refused_spans_total[5m])) or vector(0)) + (sum(increase(otelcol_exporter_send_failed_spans_total[5m])) or vector(0))",
+          "instant": true,
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [
+                  0
+                ],
+                "type": "gt"
+              }
+            }
+          ],
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "A",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "B",
+          "type": "threshold"
+        }
+      }
+    ],
+    "updated": "2026-12-19T08:28:47Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "annotations": {
+      "description": "Dashboards and other alerts may be incomplete until this is fixed.",
+      "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+      "summary": "The collector refused or failed to deliver {{ $values.A.Value | printf \"%.0f\" }} spans in 5 minutes.",
+      "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+    },
+    "labels": {
+      "app": "customer-support",
+      "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null,
+    "for": "1m",
+    "keep_firing_for": "0s"
+  }
+]

@@ -1,0 +1,687 @@
+# Grafana alert rules for the customer-support assistant.
+#
+# Noise guards: ratio rules also need a minimum number of events in the window
+# ("and on() (... >= n)"), so a single bad request at 3 a.m. cannot page anyone.
+# A guard that does not match returns no data, and no data counts as OK. The one
+# exception is "Assistant is down", where missing data is itself the problem.
+#
+# The [45s] window in that rule matters: the last successful check outlives a dead
+# app by five minutes (Prometheus lookback) and would otherwise hide the failure.
+apiVersion: 1
+groups:
+- orgId: 1
+  name: availability
+  folder: LLM Observability
+  interval: 30s
+  rules:
+  - uid: cs-app-down
+    title: Assistant is down
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: max(max_over_time(httpcheck_status{http_status_class="2xx"}[45s]))
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: lt
+            params:
+            - 1
+    noDataState: Alerting
+    execErrState: Error
+    for: 30s
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 55
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: The customer-support assistant does not answer its health check.
+      description: 'Check the container first: docker compose ps, then docker compose logs demo-app.'
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-hard-errors
+    title: High HTTP 5xx rate
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="error"}[5m]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          outcome="error"}[5m])) >= 3)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.05
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 3
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: '{{ $values.A.Value | humanizePercentage }} of AI requests are failing with HTTP 5xx.'
+      description: 'Open the traces link: the red span is the failing stage.'
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3E%3D%20500%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20detected_level%3D%5C%22error%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-rate-limit
+    title: HTTP 429 burst
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="rate_limited"}[5m]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          outcome="rate_limited"}[5m])) >= 3)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.1
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 15
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: '{{ $values.A.Value | humanizePercentage }} of AI requests are rejected with HTTP 429.'
+      description: Requests are refused before the pipeline starts. Check for a traffic spike, then the rate limit
+        or provider quota.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3D%20429%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D%5C%22rate_limited%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-slo-burn
+    title: Good-answer SLO is burning fast
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (((1 - sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="ok"}[5m]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))) / 0.05) and on() (((1
+          - sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="ok"}[30m])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[30m])))
+          / 0.05) > 6)) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))
+          >= 10)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 6
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 12
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: The good-answer error budget (5%) is being spent {{ $values.A.Value | printf "%.1f" }} times too
+        fast.
+      description: Covers hard and silent failures together, on both the 5-minute and 30-minute windows. See "Request
+        outcomes" for the cause.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20outcome%21%3D%5C%22ok%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+- orgId: 1
+  name: latency
+  folder: LLM Observability
+  interval: 30s
+  rules:
+  - uid: cs-latency
+    title: Slow requests (p95)
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket{service_name="customer-support-demo",
+          http_route=~"/ask|/rag|/agent"}[5m]))) and on(http_route) (sum by (http_route) (increase(http_server_request_duration_seconds_count{service_name="customer-support-demo"}[5m]))
+          >= 10)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1.5
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 16
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: p95 latency on {{ $labels.http_route }} is {{ $values.A.Value | printf "%.2f" }}s.
+      description: 'Open a slow trace and find the longest span: retrieval, MCP tool or LLM.'
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-slow-retrieval
+    title: Slow RAG retrieval
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (histogram_quantile(0.95, sum by (le) (rate(llm_obs_retrieval_duration_seconds_bucket{service_name="customer-support-demo"}[5m]))))
+          and on() (sum(increase(llm_obs_retrieval_duration_seconds_count{service_name="customer-support-demo"}[5m]))
+          >= 5)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 31
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: p95 knowledge-base retrieval takes {{ $values.A.Value | printf "%.2f" }}s; it is normally a few milliseconds.
+      description: The LLM and tools are not the cause. Check the knowledge-base store.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+- orgId: 1
+  name: quality
+  folder: LLM Observability
+  interval: 30s
+  rules:
+  - uid: cs-silent-failures
+    title: Silent failures (HTTP 200 with a bad answer)
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome=~"empty_answer|no_answer|ungrounded"}[5m]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome=~"ok|empty_answer|no_answer|ungrounded"}[5m])))
+          and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome=~"empty_answer|no_answer|ungrounded"}[5m]))
+          >= 3)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.2
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 4
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: '{{ $values.A.Value | humanizePercentage }} of successful responses are empty, refuse to answer or
+        are not backed by the documents.'
+      description: HTTP metrics look healthy. The llm_obs.outcome attribute on each trace says which failure it
+        is.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-poor-retrieval
+    title: Poor retrieval quality
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(llm_obs_retrieval_results_total{service_name="customer-support-demo", result!="ok"}[5m]))
+          / sum(increase(llm_obs_retrieval_results_total{service_name="customer-support-demo"}[5m]))) and on() (sum(increase(llm_obs_retrieval_results_total{service_name="customer-support-demo",
+          result!="ok"}[5m])) >= 3)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.2
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 32
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: '{{ $values.A.Value | humanizePercentage }} of retrievals return nothing or off-topic documents.'
+      description: Compare the question with llm_obs.retrieval.document_ids on the retrieval span. Check the index
+        and its embeddings.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20span.llm_obs.retrieval.result%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-mcp-loop
+    title: Runaway MCP retry loop
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: sum by (gen_ai_tool_name) (increase(llm_obs_mcp_retry_loops_total{service_name="customer-support-demo"}[5m]))
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1.5
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 38
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: Requests keep calling {{ $labels.gen_ai_tool_name }} with identical arguments.
+      description: The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry
+        logic.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+- orgId: 1
+  name: prompt-drift
+  folder: LLM Observability
+  interval: 30s
+  rules:
+  - uid: cs-v2-cost
+    title: Prompt v2 cost regression
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: ((sum(increase(llm_obs_cost_usd_total{service_name="customer-support-demo", prompt_version="v2"}[5m]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v2"}[5m])))
+          / (sum(increase(llm_obs_cost_usd_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))
+          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))))
+          and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v2"}[5m]))
+          >= 5)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 2
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 29
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: Prompt v2 costs {{ $values.A.Value | printf "%.1f" }} times as much per request as v1.
+      description: Compare tokens per request in "Prompt version comparison". Roll back to v1 if the extra cost
+        buys no quality.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.request.cost_usd%20%3E%200.0006%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-v2-quality
+    title: Prompt v2 quality regression
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome=~"empty_answer|no_answer|ungrounded",
+          prompt_version="v2"}[5m])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v2"}[5m])) - sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          outcome=~"empty_answer|no_answer|ungrounded", prompt_version="v1"}[1h])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v1"}[1h]))) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v2"}[5m])) >= 5)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.2
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 25
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: The bad-answer rate of prompt v2 is {{ $values.A.Value | humanizePercentage }} of requests higher
+        than that of v1.
+      description: The answers are HTTP 200. Roll the prompt back to v1.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+- orgId: 1
+  name: telemetry-hygiene
+  folder: LLM Observability
+  interval: 30s
+  rules:
+  - uid: cs-pii-leak
+    title: Raw PII found in logs
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum(count_over_time({service_name=~"customer-support.*"} | line_format "{{__line__}} {{.question}}"
+          |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b[A-Z]{5}[0-9]{4}[A-Z]\b|\+[0-9][0-9 ().-]{8,16}[0-9]`
+          [5m])) or vector(0)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        queryType: instant
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 56
+    labels:
+      app: customer-support
+      severity: critical
+    annotations:
+      summary: '{{ $values.A.Value | printf "%.0f" }} log lines contain an unmasked email, phone number or PAN.'
+      description: Both redaction layers missed a format. Add it to sdk/llm_obs/redaction.py and otelcol-config.yaml.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20span.llm_obs.pii.redacted%20%3E%200%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C~%20%60%5BA-Za-z0-9._%25%2B-%5D%2B%40%5BA-Za-z0-9.-%5D%2B%5C%5C.%5BA-Za-z%5D%7B2%2C%7D%7C%5C%5Cb%5BA-Z%5D%7B5%7D%5B0-9%5D%7B4%7D%5BA-Z%5D%5C%5Cb%7C%5C%5C%2B%5B0-9%5D%5B0-9%20%28%29.-%5D%7B8%2C16%7D%5B0-9%5D%60%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-telemetry-loss
+    title: Collector is losing spans
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum(increase(otelcol_receiver_refused_spans_total[5m])) or vector(0)) + (sum(increase(otelcol_exporter_send_failed_spans_total[5m]))
+          or vector(0))
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 58
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: The collector refused or failed to deliver {{ $values.A.Value | printf "%.0f" }} spans in 5 minutes.
+      description: Dashboards and other alerts may be incomplete until this is fixed.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D

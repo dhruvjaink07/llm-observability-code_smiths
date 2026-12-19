@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "http_route": "/ask"
+        },
+        "value": [
+          1797670710,
+          "0.08627450980392148"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/agent"
+        },
+        "value": [
+          1797670710,
+          "0.16039682539682537"
+        ]
+      },
+      {
+        "metric": {
+          "http_route": "/rag"
+        },
+        "value": [
+          1797670710,
+          "0.16666666666666666"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670587085460593",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "7049c5ebea4e9791",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "d726f6198cc43fc35869228234b1b7a7"
+        },
+        "values": [
+          [
+            "1797670587085448860",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670588108070317",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "09c57a67a8d0dc7a",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "9f0bae834e075559e315a11ce3e81203"
+        },
+        "values": [
+          [
+            "1797670588108062371",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670597925286995",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "bbf21f3b46395f74",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "c1537c9861da0afe0efd92826f6f4222"
+        },
+        "values": [
+          [
+            "1797670597925277674",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670601108482230",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "dea4ee636b5914e3",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "cc3453399fc8ab8c8d0c053f26a4f94a"
+        },
+        "values": [
+          [
+            "1797670601108474213",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670604185448200",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "972a6bc7f1806ce1",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "a9b306a80ce160fe16a5ba4e61bd4559"
+        },
+        "values": [
+          [
+            "1797670604185439451",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670610853685563",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "3396322c1babd66d",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "2b113e6e8179bd13f807d1905d8e6249"
+        },
+        "values": [
+          [
+            "1797670610853673941",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670616449470397",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "c350feec7591e154",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "de836d4d2218b5fb2d4469cb799c40ff"
+        },
+        "values": [
+          [
+            "1797670616449436263",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "event": "pii_redacted",
+          "flags": "3",
+          "kinds": "email,pan,phone",
+          "observed_timestamp": "1797670617747450815",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "e75da61fbbfb4329",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "trace_id": "7f1ec5b9f9430e3e2cfbf1adce1a4111"
+        },
+        "values": [
+          [
+            "1797670617747442064",
+            "PII removed from prompt telemetry"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 7323393,
+        "linesProcessedPerSecond": 31194,
+        "totalBytesProcessed": 26059,
+        "totalLinesProcessed": 111,
+        "execTime": 0.003558,
+        "queueTime": 0,
+        "subqueries": 0,
+        "totalEntriesReturned": 8,
+        "splits": 0,
+        "shards": 1,
+        "totalPostFilterLines": 8,
+        "totalStructuredMetadataBytesProcessed": 20536
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "querierExecTime": 0.004933
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 1,
+        "totalBatches": 2,
+        "totalLinesSent": 8,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": true,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 26059,
+            "headChunkLines": 111,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 8,
+            "headChunkStructuredMetadataBytes": 20536,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 260470,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "recvWaitTime": 0.001472
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 1,
+          "entriesRequested": 1,
+          "entriesStored": 0,
+          "bytesReceived": 323,
+          "bytesSent": 0,
+          "requests": 1,
+          "downloadTime": 15211,
+          "queryLengthServed": 165000000000
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false,
+        "totalStreams": 0,
+        "chunkRefsLookupTime": 0,
+        "bloomFilterTime": 0
+      }
+    }
+  }
+}
