@@ -1,11 +1,13 @@
-# LLM Observability Starter Kit
+<img width="1262" height="677" alt="image" src="https://github.com/user-attachments/assets/d1bf74b8-ddba-4330-87f3-4f3cf483a34a" /># LLM Observability Starter Kit
 
 ## Issues monitored — screenshots (2 per issue)
 
 Each issue has exactly two evidence screenshots below; full exports and metadata are under `exports/` (see `EVIDENCE.md` in each run folder) and the PR #2 evidence bundle.
 
 ### Slack Notification:
-![Uploading image.png…]()
+<img width="2523" height="1353" alt="image" src="https://github.com/user-attachments/assets/3efce10e-24b1-46f2-b784-df0716b5ba2b" />
+
+
 
 
 ### Issue 1 — Slow RAG retrieval (2.1 s sleep before embedding/scoring)
