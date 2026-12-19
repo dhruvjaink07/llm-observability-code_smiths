@@ -1,0 +1,375 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "139c6239-1e8a-4b04-a68a-87f804ea4e08"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "jQ6Ka91qw6YwiSP52PgQxQ==",
+              "spanId": "qim9Eez38TA=",
+              "name": "POST /rag",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797674501663318337",
+              "endTimeUnixNano": "1797674501786727025",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000275
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "jQ6Ka91qw6YwiSP52PgQxQ==",
+              "spanId": "E2kG379a4nU=",
+              "parentSpanId": "qim9Eez38TA=",
+              "name": "customer_support.rag",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674501663653824",
+              "endTimeUnixNano": "1797674501785616677",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "enduser.pseudo.id",
+                  "value": {
+                    "stringValue": "d060e35bcf619946"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "2a0bdaf4c55ab92b"
+                  }
+                },
+                {
+                  "key": "llm_obs.pii.redacted",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.groundedness",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.relevance",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.characters",
+                  "value": {
+                    "intValue": "106"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "jQ6Ka91qw6YwiSP52PgQxQ==",
+              "spanId": "6n7WrDtLLOA=",
+              "parentSpanId": "E2kG379a4nU=",
+              "name": "retrieval knowledge_base",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674501663893880",
+              "endTimeUnixNano": "1797674501664405177",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "retrieval"
+                  }
+                },
+                {
+                  "key": "gen_ai.data_source.id",
+                  "value": {
+                    "stringValue": "support-knowledge-base"
+                  }
+                },
+                {
+                  "key": "gen_ai.retrieval.query.text",
+                  "value": {
+                    "stringValue": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN]."
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_count",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_ids",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "ticket-escalation"
+                        },
+                        {
+                          "stringValue": "pricing-tiers"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.top_score",
+                  "value": {
+                    "doubleValue": 0.345
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "jQ6Ka91qw6YwiSP52PgQxQ==",
+              "spanId": "WD/oYJ6CEzY=",
+              "parentSpanId": "E2kG379a4nU=",
+              "name": "construct_prompt",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674501664458186",
+              "endTimeUnixNano": "1797674501664488303",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.characters",
+                  "value": {
+                    "intValue": "660"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.words",
+                  "value": {
+                    "intValue": "101"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "jQ6Ka91qw6YwiSP52PgQxQ==",
+              "spanId": "ApshfhPmX0s=",
+              "parentSpanId": "E2kG379a4nU=",
+              "name": "chat mock",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797674501664525747",
+              "endTimeUnixNano": "1797674501785485761",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt",
+                  "value": {
+                    "stringValue": "You are a helpful customer support assistant. Answer briefly using only the supplied context. If the context does not contain the answer, say so.\n\nContext:\nTicket Escalation: Customers can request escalation when an issue remains unresolved after the initial support response. Critical account access and payment issues should be marked urgent.\nPricing Tiers: Basic costs $19 per month and includes 1 user. Pro costs $49 per month and includes 5 users. Enterprise pricing is custom and includes dedicated support.\n\nCustomer question: What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN]."
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "50"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "15"
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000275
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_inr",
+                  "value": {
+                    "doubleValue": 0.024200000000000003
+                  }
+                },
+                {
+                  "key": "llm_obs.pricing.model",
+                  "value": {
+                    "stringValue": "gpt-4o"
+                  }
+                },
+                {
+                  "key": "llm_obs.ttft_ms",
+                  "value": {
+                    "doubleValue": 120
+                  }
+                },
+                {
+                  "key": "llm_obs.completion",
+                  "value": {
+                    "stringValue": "Billing queries receive an initial response within 24 business hours. Duplicate charges are high priority."
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

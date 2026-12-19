@@ -1,0 +1,375 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "139c6239-1e8a-4b04-a68a-87f804ea4e08"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "3dVV/tpa9jI+msnze+iOhw==",
+              "spanId": "nvFLjzQzd7E=",
+              "name": "POST /rag",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797674520650519348",
+              "endTimeUnixNano": "1797674520773410510",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000255
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "3dVV/tpa9jI+msnze+iOhw==",
+              "spanId": "GQzWmPZriuA=",
+              "parentSpanId": "nvFLjzQzd7E=",
+              "name": "customer_support.rag",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674520650864090",
+              "endTimeUnixNano": "1797674520772442848",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "enduser.pseudo.id",
+                  "value": {
+                    "stringValue": "d7c5f8e7432fd6cf"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "23d64eda2ceca628"
+                  }
+                },
+                {
+                  "key": "llm_obs.pii.redacted",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.groundedness",
+                  "value": {
+                    "doubleValue": 0.909
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.relevance",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.characters",
+                  "value": {
+                    "intValue": "106"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "3dVV/tpa9jI+msnze+iOhw==",
+              "spanId": "XZaol2VzK2U=",
+              "parentSpanId": "GQzWmPZriuA=",
+              "name": "retrieval knowledge_base",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674520650932058",
+              "endTimeUnixNano": "1797674520651382178",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "retrieval"
+                  }
+                },
+                {
+                  "key": "gen_ai.data_source.id",
+                  "value": {
+                    "stringValue": "support-knowledge-base"
+                  }
+                },
+                {
+                  "key": "gen_ai.retrieval.query.text",
+                  "value": {
+                    "stringValue": "I need help escalating my support ticket."
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_count",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_ids",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "ticket-escalation"
+                        },
+                        {
+                          "stringValue": "billing-sla"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.top_score",
+                  "value": {
+                    "doubleValue": 0.0714
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "3dVV/tpa9jI+msnze+iOhw==",
+              "spanId": "ipoqEOANZE0=",
+              "parentSpanId": "GQzWmPZriuA=",
+              "name": "construct_prompt",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674520651428863",
+              "endTimeUnixNano": "1797674520651452317",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.characters",
+                  "value": {
+                    "intValue": "583"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.words",
+                  "value": {
+                    "intValue": "84"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "3dVV/tpa9jI+msnze+iOhw==",
+              "spanId": "BDQ2JW/GTlo=",
+              "parentSpanId": "GQzWmPZriuA=",
+              "name": "chat mock",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797674520651480636",
+              "endTimeUnixNano": "1797674520772307857",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt",
+                  "value": {
+                    "stringValue": "You are a helpful customer support assistant. Answer briefly using only the supplied context. If the context does not contain the answer, say so.\n\nContext:\nTicket Escalation: Customers can request escalation when an issue remains unresolved after the initial support response. Critical account access and payment issues should be marked urgent.\nBilling Support SLA: Billing queries receive an initial response within 24 business hours. Duplicate charges and failed payments are treated as high-priority billing incidents.\n\nCustomer question: I need help escalating my support ticket."
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "42"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "15"
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000255
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_inr",
+                  "value": {
+                    "doubleValue": 0.02244
+                  }
+                },
+                {
+                  "key": "llm_obs.pricing.model",
+                  "value": {
+                    "stringValue": "gpt-4o"
+                  }
+                },
+                {
+                  "key": "llm_obs.ttft_ms",
+                  "value": {
+                    "doubleValue": 120
+                  }
+                },
+                {
+                  "key": "llm_obs.completion",
+                  "value": {
+                    "stringValue": "Billing queries receive an initial response within 24 business hours. Duplicate charges are high priority."
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

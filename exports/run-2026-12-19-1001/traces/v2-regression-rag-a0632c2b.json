@@ -1,0 +1,375 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "139c6239-1e8a-4b04-a68a-87f804ea4e08"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "oGMsK8N0R82nTOw3RBFbig==",
+              "spanId": "Q5tcIZRYhJk=",
+              "name": "POST /rag",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797674551598565950",
+              "endTimeUnixNano": "1797674551960703805",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000885
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "oGMsK8N0R82nTOw3RBFbig==",
+              "spanId": "WsldajSXBw0=",
+              "parentSpanId": "Q5tcIZRYhJk=",
+              "name": "customer_support.rag",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551598818649",
+              "endTimeUnixNano": "1797674551959833976",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "enduser.pseudo.id",
+                  "value": {
+                    "stringValue": "49a7149398650c8a"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "ca34d90d63a67d39"
+                  }
+                },
+                {
+                  "key": "llm_obs.pii.redacted",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.groundedness",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.relevance",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.characters",
+                  "value": {
+                    "intValue": "56"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/rag"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "oGMsK8N0R82nTOw3RBFbig==",
+              "spanId": "VnP2+hQekEc=",
+              "parentSpanId": "WsldajSXBw0=",
+              "name": "retrieval knowledge_base",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551598861938",
+              "endTimeUnixNano": "1797674551599151917",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "retrieval"
+                  }
+                },
+                {
+                  "key": "gen_ai.data_source.id",
+                  "value": {
+                    "stringValue": "support-knowledge-base"
+                  }
+                },
+                {
+                  "key": "gen_ai.retrieval.query.text",
+                  "value": {
+                    "stringValue": "How long does a billing issue take to resolve?"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_count",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_ids",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "billing-sla"
+                        },
+                        {
+                          "stringValue": "refund-policy"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.top_score",
+                  "value": {
+                    "doubleValue": 0.1796
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "oGMsK8N0R82nTOw3RBFbig==",
+              "spanId": "buf6ZIYWwys=",
+              "parentSpanId": "WsldajSXBw0=",
+              "name": "construct_prompt",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551599181950",
+              "endTimeUnixNano": "1797674551599202611",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.characters",
+                  "value": {
+                    "intValue": "631"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.words",
+                  "value": {
+                    "intValue": "93"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "oGMsK8N0R82nTOw3RBFbig==",
+              "spanId": "zch22e/Mcds=",
+              "parentSpanId": "WsldajSXBw0=",
+              "name": "chat mock",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797674551599224343",
+              "endTimeUnixNano": "1797674551959727255",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v2"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt",
+                  "value": {
+                    "stringValue": "You are a customer support assistant. Answer the customer using the context below. Be detailed and repeat relevant information where possible. Provide a lengthy explanation.\n\nContext:\nBilling Support SLA: Billing queries receive an initial response within 24 business hours. Duplicate charges and failed payments are treated as high-priority billing incidents.\nRefund Policy: Customers can request a refund within 30 days of purchase. Refund requests must include the order ID. Approved refunds are returned to the original payment method within 5-7 business days.\n\nCustomer question: How long does a billing issue take to resolve?"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "138"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "54"
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_usd",
+                  "value": {
+                    "doubleValue": 0.000885
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_inr",
+                  "value": {
+                    "doubleValue": 0.07788
+                  }
+                },
+                {
+                  "key": "llm_obs.pricing.model",
+                  "value": {
+                    "stringValue": "gpt-4o"
+                  }
+                },
+                {
+                  "key": "llm_obs.ttft_ms",
+                  "value": {
+                    "doubleValue": 360
+                  }
+                },
+                {
+                  "key": "llm_obs.completion",
+                  "value": {
+                    "stringValue": "Refund requests can be submitted within 30 days of purchase. Approved refunds are returned within 5-7 business days."
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

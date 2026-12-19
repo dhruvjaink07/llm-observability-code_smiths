@@ -1,0 +1,1040 @@
+[
+  {
+    "id": 36,
+    "alertId": 12,
+    "alertUID": "cs-v2-quality",
+    "alertName": "Prompt v2 quality regression",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674979300,
+    "updated": 1797674979300,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1
+      }
+    }
+  },
+  {
+    "id": 35,
+    "alertId": 11,
+    "alertUID": "cs-v2-cost",
+    "alertName": "Prompt v2 cost regression",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674978593,
+    "updated": 1797674978593,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000, E=-1.000000, F=-1.000000",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1,
+        "E": -1,
+        "F": -1
+      }
+    }
+  },
+  {
+    "id": 34,
+    "alertId": 6,
+    "alertUID": "cs-slow-retrieval",
+    "alertName": "Slow RAG retrieval",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674977159,
+    "updated": 1797674977159,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1
+      }
+    }
+  },
+  {
+    "id": 33,
+    "alertId": 4,
+    "alertUID": "cs-slo-burn",
+    "alertName": "Good-answer SLO is burning fast",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674976443,
+    "updated": 1797674976443,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1
+      }
+    }
+  },
+  {
+    "id": 32,
+    "alertId": 7,
+    "alertUID": "cs-silent-failures",
+    "alertName": "Silent failures (HTTP 200 with a bad answer)",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674975725,
+    "updated": 1797674975725,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1
+      }
+    }
+  },
+  {
+    "id": 31,
+    "alertId": 3,
+    "alertUID": "cs-rate-limit",
+    "alertName": "HTTP 429 burst",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674975015,
+    "updated": 1797674975015,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1
+      }
+    }
+  },
+  {
+    "id": 30,
+    "alertId": 9,
+    "alertUID": "cs-poor-retrieval",
+    "alertName": "Poor retrieval quality",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674974302,
+    "updated": 1797674974302,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1
+      }
+    }
+  },
+  {
+    "id": 29,
+    "alertId": 10,
+    "alertUID": "cs-mcp-loop",
+    "alertName": "Runaway MCP retry loop",
+    "dashboardUID": "",
+    "newState": "Normal",
+    "prevState": "Alerting",
+    "created": 1797674972876,
+    "updated": 1797674972876,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=0.000000, B=0.000000, C=0.000000, D=NaN",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": "NaN"
+      }
+    }
+  },
+  {
+    "id": 28,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674972163,
+    "updated": 1797674972163,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1
+      }
+    }
+  },
+  {
+    "id": 27,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674972163,
+    "updated": 1797674972163,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1
+      }
+    }
+  },
+  {
+    "id": 26,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674972163,
+    "updated": 1797674972163,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1
+      }
+    }
+  },
+  {
+    "id": 25,
+    "alertId": 8,
+    "alertUID": "cs-empty-answers",
+    "alertName": "Empty answers (HTTP 200)",
+    "dashboardUID": "",
+    "newState": "Normal (NoData)",
+    "prevState": "Alerting",
+    "created": 1797674970732,
+    "updated": 1797674970732,
+    "time": 1797674970000,
+    "timeEnd": 1797674970000,
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000, E=-1.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": -1,
+        "B": -1,
+        "C": -1,
+        "D": -1,
+        "E": -1
+      }
+    }
+  },
+  {
+    "id": 24,
+    "alertId": 9,
+    "alertUID": "cs-poor-retrieval",
+    "alertName": "Poor retrieval quality",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674674304,
+    "updated": 1797674674304,
+    "time": 1797674670000,
+    "timeEnd": 1797674670000,
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=0.259760, B=1.000000, C=0.177558, D=209.159740",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.2597597597597598,
+        "B": 1,
+        "C": 0.17755825869895225,
+        "D": 209.15973951350313
+      }
+    }
+  },
+  {
+    "id": 23,
+    "alertId": 3,
+    "alertUID": "cs-rate-limit",
+    "alertName": "HTTP 429 burst",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674646625,
+    "updated": 1797674646625,
+    "time": 1797674640000,
+    "timeEnd": 1797674640000,
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=0.129848, B=1.000000, C=79.065788, D=4.608023",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 0.12984822934232715,
+        "B": 1,
+        "C": 79.06578764021458,
+        "D": 4.60802343877006
+      }
+    }
+  },
+  {
+    "id": 22,
+    "alertId": 6,
+    "alertUID": "cs-slow-retrieval",
+    "alertName": "Slow RAG retrieval",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674637170,
+    "updated": 1797674637170,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=2.324408, B=1.000000, C=2.309084, D=0.366894",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 2.3244077856088325,
+        "B": 1,
+        "C": 2.309084470809754,
+        "D": 0.3668939393939394
+      }
+    }
+  },
+  {
+    "id": 21,
+    "alertId": 4,
+    "alertUID": "cs-slo-burn",
+    "alertName": "Good-answer SLO is burning fast",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674636447,
+    "updated": 1797674636447,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=12.462687, B=1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": 12.462686567164178,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 20,
+    "alertId": 7,
+    "alertUID": "cs-silent-failures",
+    "alertName": "Silent failures (HTTP 200 with a bad answer)",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674635729,
+    "updated": 1797674635729,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=0.568376, B=1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": 0.5683760683760684,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 19,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674632155,
+    "updated": 1797674632155,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=2.303182, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.303181746001062,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 18,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674632155,
+    "updated": 1797674632155,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=2.316970, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.316970343019407,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 17,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674632155,
+    "updated": 1797674632155,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=2.275909, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.275909018728334,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 16,
+    "alertId": 8,
+    "alertUID": "cs-empty-answers",
+    "alertName": "Empty answers (HTTP 200)",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674630734,
+    "updated": 1797674630734,
+    "time": 1797674630000,
+    "timeEnd": 1797674630000,
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=0.251852, B=1.000000, C=70.580787, D=0.749565, E=0.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.2518518518518518,
+        "B": 1,
+        "C": 70.58078674876118,
+        "D": 0.7495651891534632,
+        "E": 0
+      }
+    }
+  },
+  {
+    "id": 15,
+    "alertId": 12,
+    "alertUID": "cs-v2-quality",
+    "alertName": "Prompt v2 quality regression",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674629303,
+    "updated": 1797674629303,
+    "time": 1797674620000,
+    "timeEnd": 1797674620000,
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=0.590047, B=1.000000, C=0.395000, D=0.147500",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.5900473933649288,
+        "B": 1,
+        "C": 0.395,
+        "D": 0.1475
+      }
+    }
+  },
+  {
+    "id": 14,
+    "alertId": 11,
+    "alertUID": "cs-v2-cost",
+    "alertName": "Prompt v2 cost regression",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674628598,
+    "updated": 1797674628598,
+    "time": 1797674620000,
+    "timeEnd": 1797674620000,
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=3.799292, B=1.000000, C=0.855921, D=75.321053, E=182.111111, F=53.507281",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 3.799291934474874,
+        "B": 1,
+        "C": 0.8559210526315789,
+        "D": 75.32105263157895,
+        "E": 182.11111111111111,
+        "F": 53.50728058595902
+      }
+    }
+  },
+  {
+    "id": 13,
+    "alertId": 10,
+    "alertUID": "cs-mcp-loop",
+    "alertName": "Runaway MCP retry loop",
+    "dashboardUID": "",
+    "newState": "Alerting",
+    "prevState": "Pending",
+    "created": 1797674622874,
+    "updated": 1797674622874,
+    "time": 1797674620000,
+    "timeEnd": 1797674620000,
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=19.608289, B=1.000000, C=1.248281, D=0.033956",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 19.60828861323715,
+        "B": 1,
+        "C": 1.248280573779949,
+        "D": 0.03395649731693577
+      }
+    }
+  },
+  {
+    "id": 12,
+    "alertId": 9,
+    "alertUID": "cs-poor-retrieval",
+    "alertName": "Poor retrieval quality",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674615984,
+    "updated": 1797674615984,
+    "time": 1797674610000,
+    "timeEnd": 1797674610000,
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=0.214464, B=1.000000, C=0.202941, D=103.942862",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.2144638403990025,
+        "B": 1,
+        "C": 0.2029410609226469,
+        "D": 103.94286162644721
+      }
+    }
+  },
+  {
+    "id": 11,
+    "alertId": 3,
+    "alertUID": "cs-rate-limit",
+    "alertName": "HTTP 429 burst",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674586486,
+    "updated": 1797674586486,
+    "time": 1797674580000,
+    "timeEnd": 1797674580000,
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=0.103571, B=1.000000, C=29.314759, D=2.358659",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 0.10357142857142855,
+        "B": 1,
+        "C": 29.314758900179555,
+        "D": 2.358658762083413
+      }
+    }
+  },
+  {
+    "id": 10,
+    "alertId": 6,
+    "alertUID": "cs-slow-retrieval",
+    "alertName": "Slow RAG retrieval",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674578631,
+    "updated": 1797674578631,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=2.225747, B=1.000000, C=2.202994, D=0.332691",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 2.225747081859289,
+        "B": 1,
+        "C": 2.202994007388421,
+        "D": 0.33269077905924904
+      }
+    }
+  },
+  {
+    "id": 9,
+    "alertId": 4,
+    "alertUID": "cs-slo-burn",
+    "alertName": "Good-answer SLO is burning fast",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674577913,
+    "updated": 1797674577913,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=7.488584, B=1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": 7.4885844748858466,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 8,
+    "alertId": 7,
+    "alertUID": "cs-silent-failures",
+    "alertName": "Silent failures (HTTP 200 with a bad answer)",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674575730,
+    "updated": 1797674575730,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=0.321782, B=1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ],
+    "data": {
+      "values": {
+        "A": 0.3217821782178218,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 7,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674572156,
+    "updated": 1797674572156,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=2.195338, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.195338264223216,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 6,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674572156,
+    "updated": 1797674572156,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=2.245637, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.245637422983314,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 5,
+    "alertId": 5,
+    "alertUID": "cs-latency",
+    "alertName": "Slow requests (p95)",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674572156,
+    "updated": 1797674572156,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=2.166172, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ],
+    "data": {
+      "values": {
+        "A": 2.1661715975565485,
+        "B": 1
+      }
+    }
+  },
+  {
+    "id": 4,
+    "alertId": 8,
+    "alertUID": "cs-empty-answers",
+    "alertName": "Empty answers (HTTP 200)",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674570737,
+    "updated": 1797674570737,
+    "time": 1797674570000,
+    "timeEnd": 1797674570000,
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=0.110390, B=1.000000, C=17.493164, D=0.896040, E=0.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.11038961038961038,
+        "B": 1,
+        "C": 17.49316419534757,
+        "D": 0.8960396039603962,
+        "E": 0
+      }
+    }
+  },
+  {
+    "id": 3,
+    "alertId": 12,
+    "alertUID": "cs-v2-quality",
+    "alertName": "Prompt v2 quality regression",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674569303,
+    "updated": 1797674569303,
+    "time": 1797674560000,
+    "timeEnd": 1797674560000,
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=0.866667, B=1.000000, C=0.395000, D=0.147500",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 0.8666666666666667,
+        "B": 1,
+        "C": 0.395,
+        "D": 0.1475
+      }
+    }
+  },
+  {
+    "id": 2,
+    "alertId": 11,
+    "alertUID": "cs-v2-cost",
+    "alertName": "Prompt v2 cost regression",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674568614,
+    "updated": 1797674568614,
+    "time": 1797674560000,
+    "timeEnd": 1797674560000,
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=3.154206, B=1.000000, C=0.832500, D=73.260000, E=166.000000, F=59.333199",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ],
+    "data": {
+      "values": {
+        "A": 3.1542056074766354,
+        "B": 1,
+        "C": 0.8324999999999999,
+        "D": 73.25999999999999,
+        "E": 166,
+        "F": 59.333199273402876
+      }
+    }
+  },
+  {
+    "id": 1,
+    "alertId": 10,
+    "alertUID": "cs-mcp-loop",
+    "alertName": "Runaway MCP retry loop",
+    "dashboardUID": "",
+    "newState": "Pending",
+    "prevState": "Normal",
+    "created": 1797674562878,
+    "updated": 1797674562878,
+    "time": 1797674560000,
+    "timeEnd": 1797674560000,
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=2.065649, B=1.000000, C=1.079829, D=0.044662",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ],
+    "data": {
+      "values": {
+        "A": 2.0656488159173443,
+        "B": 1,
+        "C": 1.0798287951325583,
+        "D": 0.04466179886083531
+      }
+    }
+  }
+]

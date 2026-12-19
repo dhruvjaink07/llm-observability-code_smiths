@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "prompt_version": "v1"
+        },
+        "value": [
+          1797674700,
+          "681.3485520242527"
+        ]
+      },
+      {
+        "metric": {
+          "prompt_version": "v2"
+        },
+        "value": [
+          1797674700,
+          "105.51858106570285"
+        ]
+      }
+    ]
+  }
+}

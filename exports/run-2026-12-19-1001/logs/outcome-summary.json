@@ -1,0 +1,129 @@
+{
+  "windows": {
+    "traffic": {
+      "from": "2026-12-19T10:01:30Z",
+      "to": "2026-12-19T10:02:20Z",
+      "actual_first": "2026-12-19T10:01:38Z",
+      "actual_last_before_fault": "2026-12-19T10:02:13Z"
+    },
+    "fault": {
+      "from": "2026-12-19T10:02:24Z",
+      "to": "2026-12-19T10:04:35Z",
+      "actual_last": "2026-12-19T10:04:28Z"
+    },
+    "evidence_panel_window": {
+      "from": "2026-12-19T10:00:30Z",
+      "to": "2026-12-19T10:05:00Z"
+    },
+    "pii_panel_window": {
+      "from": "2026-12-19T10:01:30Z",
+      "to": "2026-12-19T10:02:20Z"
+    }
+  },
+  "traffic_window": {
+    "total": 100,
+    "outcomes": {
+      "ok": 93,
+      "no_answer": 1,
+      "ungrounded": 2,
+      "rate_limited": 2,
+      "empty_answer": 2
+    },
+    "route_outcomes": {
+      "/agent|ok": 37,
+      "/ask|empty_answer": 1,
+      "/ask|ok": 25,
+      "/ask|rate_limited": 2,
+      "/rag|empty_answer": 1,
+      "/rag|no_answer": 1,
+      "/rag|ok": 31,
+      "/rag|ungrounded": 2
+    },
+    "prompt_versions": {
+      "v1": 100
+    }
+  },
+  "fault_window": {
+    "total": 683,
+    "outcomes": {
+      "ok": 161,
+      "no_answer": 207,
+      "rate_limited": 105,
+      "empty_answer": 105,
+      "ungrounded": 105
+    },
+    "route_outcomes": {
+      "/agent|empty_answer": 35,
+      "/agent|no_answer": 69,
+      "/agent|ok": 77,
+      "/agent|rate_limited": 35,
+      "/agent|ungrounded": 35,
+      "/ask|empty_answer": 35,
+      "/ask|no_answer": 69,
+      "/ask|ok": 42,
+      "/ask|rate_limited": 35,
+      "/ask|ungrounded": 35,
+      "/rag|empty_answer": 35,
+      "/rag|no_answer": 69,
+      "/rag|ok": 42,
+      "/rag|rate_limited": 35,
+      "/rag|ungrounded": 35
+    },
+    "prompt_versions": {
+      "v1": 578,
+      "v2": 105
+    }
+  },
+  "pii_redacted_events": [
+    {
+      "timestamp": "2026-12-19T10:01:41Z",
+      "ts_ns": "1797674501294483420",
+      "trace_id": "476855faef44609c6ec46719539d38cc",
+      "route": "/agent",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:01:41Z",
+      "ts_ns": "1797674501663719147",
+      "trace_id": "8d0e8a6bdd6ac3a6308923f9d8f810c5",
+      "route": "/rag",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:01:42Z",
+      "ts_ns": "1797674502333988401",
+      "trace_id": "1550f34a2b7ecc0d549f4e7c987b1809",
+      "route": "/rag",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:01:43Z",
+      "ts_ns": "1797674503988012055",
+      "trace_id": "4ad1bcff1ca8517ec4b93de1689438bb",
+      "route": "/rag",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:01:47Z",
+      "ts_ns": "1797674507559320020",
+      "trace_id": "43e1bf4083e950f1cb1bea3d26b4f33a",
+      "route": "/agent",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:01:52Z",
+      "ts_ns": "1797674512164721370",
+      "trace_id": "5a2958c5a8152eb3d429ab089acdc124",
+      "route": "/agent",
+      "kinds": "email,pan,phone"
+    },
+    {
+      "timestamp": "2026-12-19T10:02:02Z",
+      "ts_ns": "1797674522171583732",
+      "trace_id": "4b9eed234234f6717185fd74133ea564",
+      "route": "/agent",
+      "kinds": "email,pan,phone"
+    }
+  ],
+  "all_request_completed_count": 783
+}
