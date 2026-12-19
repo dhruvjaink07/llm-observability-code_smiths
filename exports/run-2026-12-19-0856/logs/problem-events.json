@@ -1,0 +1,286 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "document_ids": "refund-policy,ticket-escalation",
+          "duration_ms": "2102",
+          "event": "retrieval_degraded",
+          "flags": "3",
+          "observed_timestamp": "1797670595959943653",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "64bc8dccdd07b635",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "top_score": "0.3303",
+          "trace_id": "7538a03906d84751d9b5b34d2c66230e"
+        },
+        "values": [
+          [
+            "1797670595959923690",
+            "Retrieval degraded: result=ok duration=2102ms top_score=0.33"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "event": "mcp_retry_loop",
+          "flags": "3",
+          "mcp_calls": "3",
+          "observed_timestamp": "1797670586217221581",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "98f4ae47d025d41c",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tool": "lookup_policy",
+          "trace_id": "78a6f0fcb4b57402210f0caaf04ea63f"
+        },
+        "values": [
+          [
+            "1797670586217213330",
+            "Runaway MCP retry loop: lookup_policy called 3 times with identical arguments"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "event": "mcp_retry_loop",
+          "flags": "3",
+          "mcp_calls": "3",
+          "observed_timestamp": "1797670609320394312",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "af92fb71daa71f70",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tool": "lookup_pricing",
+          "trace_id": "c1fda0996da3481c90f72511788f6206"
+        },
+        "values": [
+          [
+            "1797670609320385902",
+            "Runaway MCP retry loop: lookup_pricing called 3 times with identical arguments"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 7736132,
+        "linesProcessedPerSecond": 32952,
+        "totalBytesProcessed": 26059,
+        "totalLinesProcessed": 111,
+        "execTime": 0.003368,
+        "queueTime": 0,
+        "subqueries": 0,
+        "totalEntriesReturned": 3,
+        "splits": 0,
+        "shards": 1,
+        "totalPostFilterLines": 3,
+        "totalStructuredMetadataBytesProcessed": 20536
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "querierExecTime": 0.0046
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 1,
+        "totalBatches": 2,
+        "totalLinesSent": 3,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": true,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 26059,
+            "headChunkLines": 111,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 3,
+            "headChunkStructuredMetadataBytes": 20536,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 203634,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "recvWaitTime": 0.00129
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 1,
+          "entriesRequested": 1,
+          "entriesStored": 0,
+          "bytesReceived": 323,
+          "bytesSent": 0,
+          "requests": 1,
+          "downloadTime": 9436,
+          "queryLengthServed": 165000000000
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false,
+        "totalStreams": 0,
+        "chunkRefsLookupTime": 0,
+        "bloomFilterTime": 0
+      }
+    }
+  }
+}

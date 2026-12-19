@@ -1,0 +1,852 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "availability",
+        "file": "LLM Observability",
+        "folderUid": "bg7q8a0sz0ruoa",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "Assistant is down",
+            "query": "max(max_over_time(httpcheck_status{http_status_class=\"2xx\"}[45s]))",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 30,
+            "annotations": {
+              "description": "Check the container first: docker compose ps, then docker compose logs demo-app.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "The customer-support assistant does not answer its health check.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Assistant is down",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "description": "Check the container first: docker compose ps, then docker compose logs demo-app.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "The customer-support assistant does not answer its health check.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:29:00Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-app-down",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:00Z",
+            "evaluationTime": 0.001741952,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "High HTTP 5xx rate",
+            "query": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"error\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"error\"}[5m])) >= 3)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Open the traces link: the red span is the failing stage.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20detected_level%3D%5C%22error%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "{{ $values.A.Value | humanizePercentage }} of AI requests are failing with HTTP 5xx.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3E%3D%20500%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "High HTTP 5xx rate",
+                  "app": "customer-support",
+                  "datasource_uid": "prometheus",
+                  "grafana_folder": "LLM Observability",
+                  "ref_id": "A",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Open the traces link: the red span is the failing stage.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20detected_level%3D%5C%22error%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "{{ $values.A.Value | humanizePercentage }} of AI requests are failing with HTTP 5xx.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3E%3D%20500%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:00Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-hard-errors",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:00Z",
+            "evaluationTime": 0.003966968,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "HTTP 429 burst",
+            "query": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"rate_limited\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"rate_limited\"}[5m])) >= 3)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Requests are refused before the pipeline starts. Check for a traffic spike, then the rate limit or provider quota.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D%5C%22rate_limited%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "{{ $values.A.Value | humanizePercentage }} of AI requests are rejected with HTTP 429.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3D%20429%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "HTTP 429 burst",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Requests are refused before the pipeline starts. Check for a traffic spike, then the rate limit or provider quota.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D%5C%22rate_limited%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "1.98% of AI requests are rejected with HTTP 429.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.http.response.status_code%20%3D%20429%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:30Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-rate-limit",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:00Z",
+            "evaluationTime": 0.002131055,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Good-answer SLO is burning fast",
+            "query": "(((1 - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"ok\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m]))) / 0.05) and on() (((1 - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=\"ok\"}[30m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[30m]))) / 0.05) > 6)) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\"}[5m])) >= 10)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Covers hard and silent failures together, on both the 5-minute and 30-minute windows. See \"Request outcomes\" for the cause.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20outcome%21%3D%5C%22ok%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "The good-answer error budget (5%) is being spent {{ $values.A.Value | printf \"%.1f\" }} times too fast.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Good-answer SLO is burning fast",
+                  "app": "customer-support",
+                  "datasource_uid": "prometheus",
+                  "grafana_folder": "LLM Observability",
+                  "ref_id": "A",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Covers hard and silent failures together, on both the 5-minute and 30-minute windows. See \"Request outcomes\" for the cause.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20outcome%21%3D%5C%22ok%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "The good-answer error budget (5%) is being spent %!f(<nil>) times too fast.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:00Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-slo-burn",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:00Z",
+            "evaluationTime": 0.004262797,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "inactive": 4
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-19T09:27:00Z",
+        "evaluationTime": 0.004262797
+      },
+      {
+        "name": "latency",
+        "file": "LLM Observability",
+        "folderUid": "bg7q8a0sz0ruoa",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "Slow requests (p95)",
+            "query": "histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket{service_name=\"customer-support-demo\", http_route=~\"/ask|/rag|/agent\"}[5m]))) and on(http_route) (sum by (http_route) (increase(http_server_request_duration_seconds_count{service_name=\"customer-support-demo\"}[5m])) >= 10)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Open a slow trace and find the longest span: retrieval, MCP tool or LLM.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "p95 latency on {{ $labels.http_route }} is {{ $values.A.Value | printf \"%.2f\" }}s.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Slow requests (p95)",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "http_route": "/agent",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Open a slow trace and find the longest span: retrieval, MCP tool or LLM.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "p95 latency on /agent is 0.18s.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:40Z",
+                "value": ""
+              },
+              {
+                "labels": {
+                  "alertname": "Slow requests (p95)",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "http_route": "/ask",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Open a slow trace and find the longest span: retrieval, MCP tool or LLM.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "p95 latency on /ask is 0.30s.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:40Z",
+                "value": ""
+              },
+              {
+                "labels": {
+                  "alertname": "Slow requests (p95)",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "http_route": "/rag",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Open a slow trace and find the longest span: retrieval, MCP tool or LLM.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%20%7C%20duration_ms%20%3E%201000%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "p95 latency on /rag is 0.15s.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:57:10Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 3
+            },
+            "totalsFiltered": {
+              "normal": 3
+            },
+            "uid": "cs-latency",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.002791662,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Slow RAG retrieval",
+            "query": "(histogram_quantile(0.95, sum by (le) (rate(llm_obs_retrieval_duration_seconds_bucket{service_name=\"customer-support-demo\"}[5m])))) and on() (sum(increase(llm_obs_retrieval_duration_seconds_count{service_name=\"customer-support-demo\"}[5m])) >= 5)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "The LLM and tools are not the cause. Check the knowledge-base store.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "p95 knowledge-base retrieval takes {{ $values.A.Value | printf \"%.2f\" }}s; it is normally a few milliseconds.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Slow RAG retrieval",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "The LLM and tools are not the cause. Check the knowledge-base store.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "p95 knowledge-base retrieval takes 0.01s; it is normally a few milliseconds.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20duration%20%3E%201s%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:47:40Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-slow-retrieval",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.003657129,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "inactive": 2
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-19T09:27:10Z",
+        "evaluationTime": 0.003657129
+      },
+      {
+        "name": "prompt-drift",
+        "file": "LLM Observability",
+        "folderUid": "bg7q8a0sz0ruoa",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "Prompt v2 cost regression",
+            "query": "((sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m]))) / (sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) >= 5)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Compare tokens per request in \"Prompt version comparison\". Roll back to v1 if the extra cost buys no quality.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "Prompt v2 costs {{ $values.A.Value | printf \"%.1f\" }} times as much per request as v1.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.request.cost_usd%20%3E%200.0006%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Prompt v2 cost regression",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Compare tokens per request in \"Prompt version comparison\". Roll back to v1 if the extra cost buys no quality.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "Prompt v2 costs 3.0 times as much per request as v1.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.request.cost_usd%20%3E%200.0006%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:44:10Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-v2-cost",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.003156005,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Prompt v2 quality regression",
+            "query": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\", prompt_version=\"v2\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) - sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\", prompt_version=\"v1\"}[1h])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) >= 5)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "The answers are HTTP 200. Roll the prompt back to v1.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "The bad-answer rate of prompt v2 is {{ $values.A.Value | humanizePercentage }} of requests higher than that of v1.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Prompt v2 quality regression",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "The answers are HTTP 200. Roll the prompt back to v1.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20prompt_version%3D%5C%22v2%5C%22%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "The bad-answer rate of prompt v2 is 93.86% of requests higher than that of v1.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.prompt.version%20%3D%20%5C%22v2%5C%22%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:44:10Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-v2-quality",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.005878119,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "inactive": 2
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-19T09:27:10Z",
+        "evaluationTime": 0.005878119
+      },
+      {
+        "name": "quality",
+        "file": "LLM Observability",
+        "folderUid": "bg7q8a0sz0ruoa",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "Silent failures (HTTP 200 with a bad answer)",
+            "query": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\"}[5m])) / sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"ok|empty_answer|no_answer|ungrounded\"}[5m]))) and on() (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", outcome=~\"empty_answer|no_answer|ungrounded\"}[5m])) >= 3)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "HTTP metrics look healthy. The llm_obs.outcome attribute on each trace says which failure it is.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "{{ $values.A.Value | humanizePercentage }} of successful responses are empty, refuse to answer or are not backed by the documents.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Silent failures (HTTP 200 with a bad answer)",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "HTTP metrics look healthy. The llm_obs.outcome attribute on each trace says which failure it is.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20outcome%3D~%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "8.081% of successful responses are empty, refuse to answer or are not backed by the documents.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.outcome%20%3D~%20%5C%22empty_answer%7Cno_answer%7Cungrounded%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:29:50Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-silent-failures",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:26:50Z",
+            "evaluationTime": 0.003034288,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Poor retrieval quality",
+            "query": "(sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\", result!=\"ok\"}[5m])) / sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\"}[5m]))) and on() (sum(increase(llm_obs_retrieval_results_total{service_name=\"customer-support-demo\", result!=\"ok\"}[5m])) >= 3)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Compare the question with llm_obs.retrieval.document_ids on the retrieval span. Check the index and its embeddings.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "{{ $values.A.Value | humanizePercentage }} of retrievals return nothing or off-topic documents.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20span.llm_obs.retrieval.result%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Poor retrieval quality",
+                  "app": "customer-support",
+                  "datasource_uid": "prometheus",
+                  "grafana_folder": "LLM Observability",
+                  "ref_id": "A",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "datasource_uid": "prometheus",
+                  "description": "Compare the question with llm_obs.retrieval.document_ids on the retrieval span. Check the index and its embeddings.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "ref_id": "A",
+                  "summary": "{{ $values.A.Value | humanizePercentage }} of retrievals return nothing or off-topic documents.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20span.llm_obs.retrieval.result%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal (NoData)",
+                "activeAt": "2026-12-19T08:28:50Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-poor-retrieval",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:26:50Z",
+            "evaluationTime": 0.00345755,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Runaway MCP retry loop",
+            "query": "sum by (gen_ai_tool_name) (increase(llm_obs_mcp_retry_loops_total{service_name=\"customer-support-demo\"}[5m]))",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry logic.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "Requests keep calling {{ $labels.gen_ai_tool_name }} with identical arguments.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Runaway MCP retry loop",
+                  "app": "customer-support",
+                  "gen_ai_tool_name": "create_ticket",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "description": "The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry logic.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "Requests keep calling create_ticket with identical arguments.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:28:50Z",
+                "value": ""
+              },
+              {
+                "labels": {
+                  "alertname": "Runaway MCP retry loop",
+                  "app": "customer-support",
+                  "gen_ai_tool_name": "lookup_pricing",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "description": "The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry logic.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "Requests keep calling lookup_pricing with identical arguments.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:28:50Z",
+                "value": ""
+              },
+              {
+                "labels": {
+                  "alertname": "Runaway MCP retry loop",
+                  "app": "customer-support",
+                  "gen_ai_tool_name": "lookup_policy",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "description": "The tool answers normally, so errors stay at zero while load multiplies. Check the agent retry logic.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22mcp_retry_loop%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "Requests keep calling lookup_policy with identical arguments.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.mcp.retry_loop%20%3D%20true%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:34:50Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 3
+            },
+            "totalsFiltered": {
+              "normal": 3
+            },
+            "uid": "cs-mcp-loop",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:26:50Z",
+            "evaluationTime": 0.002300647,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "inactive": 3
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-19T09:26:50Z",
+        "evaluationTime": 0.002300647
+      },
+      {
+        "name": "telemetry-hygiene",
+        "file": "LLM Observability",
+        "folderUid": "bg7q8a0sz0ruoa",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "Raw PII found in logs",
+            "query": "sum(count_over_time({service_name=~\"customer-support.*\"} | line_format \"{{__line__}} {{.question}}\" |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|\\b[A-Z]{5}[0-9]{4}[A-Z]\\b|\\+[0-9][0-9 ().-]{8,16}[0-9]` [5m])) or vector(0)",
+            "queriedDatasourceUIDs": [
+              "loki"
+            ],
+            "annotations": {
+              "description": "Both redaction layers missed a format. Add it to sdk/llm_obs/redaction.py and otelcol-config.yaml.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C~%20%60%5BA-Za-z0-9._%25%2B-%5D%2B%40%5BA-Za-z0-9.-%5D%2B%5C%5C.%5BA-Za-z%5D%7B2%2C%7D%7C%5C%5Cb%5BA-Z%5D%7B5%7D%5B0-9%5D%7B4%7D%5BA-Z%5D%5C%5Cb%7C%5C%5C%2B%5B0-9%5D%5B0-9%20%28%29.-%5D%7B8%2C16%7D%5B0-9%5D%60%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "{{ $values.A.Value | printf \"%.0f\" }} log lines contain an unmasked email, phone number or PAN.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20span.llm_obs.pii.redacted%20%3E%200%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Raw PII found in logs",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "critical"
+                },
+                "annotations": {
+                  "description": "Both redaction layers missed a format. Add it to sdk/llm_obs/redaction.py and otelcol-config.yaml.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C~%20%60%5BA-Za-z0-9._%25%2B-%5D%2B%40%5BA-Za-z0-9.-%5D%2B%5C%5C.%5BA-Za-z%5D%7B2%2C%7D%7C%5C%5Cb%5BA-Z%5D%7B5%7D%5B0-9%5D%7B4%7D%5BA-Z%5D%5C%5Cb%7C%5C%5C%2B%5B0-9%5D%5B0-9%20%28%29.-%5D%7B8%2C16%7D%5B0-9%5D%60%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "0 log lines contain an unmasked email, phone number or PAN.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20span.llm_obs.pii.redacted%20%3E%200%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:29:10Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-pii-leak",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "critical"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.010191959,
+            "isPaused": false,
+            "provenance": "file"
+          },
+          {
+            "state": "inactive",
+            "name": "Collector is losing spans",
+            "query": "(sum(increase(otelcol_receiver_refused_spans_total[5m])) or vector(0)) + (sum(increase(otelcol_exporter_send_failed_spans_total[5m])) or vector(0))",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 60,
+            "annotations": {
+              "description": "Dashboards and other alerts may be incomplete until this is fixed.",
+              "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+              "summary": "The collector refused or failed to deliver {{ $values.A.Value | printf \"%.0f\" }} spans in 5 minutes.",
+              "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Collector is losing spans",
+                  "app": "customer-support",
+                  "grafana_folder": "LLM Observability",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "description": "Dashboards and other alerts may be incomplete until this is fixed.",
+                  "logs": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+                  "summary": "The collector refused or failed to deliver 0 spans in 5 minutes.",
+                  "traces": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-19T08:29:10Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "cs-telemetry-loss",
+            "folderUid": "bg7q8a0sz0ruoa",
+            "labels": {
+              "app": "customer-support",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-19T09:27:10Z",
+            "evaluationTime": 0.003926787,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "inactive": 2
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-19T09:27:10Z",
+        "evaluationTime": 0.003926787
+      }
+    ],
+    "totals": {
+      "inactive": 13
+    }
+  }
+}

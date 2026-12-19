@@ -1,0 +1,71 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "outcome": "ok"
+        },
+        "value": [
+          1797670710,
+          "93.18455662241823"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "empty_answer"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "no_answer"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "ungrounded"
+        },
+        "value": [
+          1797670710,
+          "6.144036700379224"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "rate_limited"
+        },
+        "value": [
+          1797670710,
+          "1.0240061167298706"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "client_error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "error"
+        },
+        "value": [
+          1797670710,
+          "0"
+        ]
+      }
+    ]
+  }
+}

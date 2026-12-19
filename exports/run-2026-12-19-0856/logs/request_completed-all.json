@@ -1,0 +1,3894 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "cost_usd": "0",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "1.9",
+          "event": "request_completed",
+          "flags": "3",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670583480822782",
+          "outcome": "rate_limited",
+          "prompt_version": "v1",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "5465aa4bb82b53d7",
+          "status": "429",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "0",
+          "trace_id": "40b2bf28857b20e691c8ba669fa35052"
+        },
+        "values": [
+          [
+            "1797670583480812924",
+            "POST /ask 429 outcome=rate_limited duration=2ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002275",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "121.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670598046937794",
+          "outcome": "no_answer",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "c66b5e54fbee0e2b",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "43",
+          "trace_id": "c1537c9861da0afe0efd92826f6f4222"
+        },
+        "values": [
+          [
+            "1797670598046928216",
+            "POST /rag 200 outcome=no_answer duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670586551425667",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "91f0a873c9f183c1",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "ed7f5af90e44eb9e5234e1922f2580c6"
+        },
+        "values": [
+          [
+            "1797670586551415833",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670589580058566",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "6c97bddf15850a7e",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "9d98a40760aee5195ff50c8663f1bb3b"
+        },
+        "values": [
+          [
+            "1797670589580048945",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670598372034180",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "18ccf52d361d2a6a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "ca2f10774abb4f3753cfedfb08dbcc25"
+        },
+        "values": [
+          [
+            "1797670598372019582",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670618897241715",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "ab30264dc4463b2a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "b726ac4d5cfd4d045c9c23caa919eec2"
+        },
+        "values": [
+          [
+            "1797670618897223682",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670597718392951",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "74a2b96a115cb0d4",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "9cb93b9ea9f37c54a1dc3708dfefe542"
+        },
+        "values": [
+          [
+            "1797670597718382084",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670610318799575",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "42d832c0989e4317",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "511748faed127bb622be63855173df5c"
+        },
+        "values": [
+          [
+            "1797670610318786966",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670611641227251",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "5ddfe3a3d682337f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "d474d0923b8c92dc065e6ba3a92080fd"
+        },
+        "values": [
+          [
+            "1797670611641216409",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670591330443678",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "823e007eb1f16fc0",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "ea7cc3c95703bcbb85091db09156883e"
+        },
+        "values": [
+          [
+            "1797670591330430295",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670588910345431",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "5b853c7b88ec4edb",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "c71805eac45891f6ae0e038778e22ce8"
+        },
+        "values": [
+          [
+            "1797670588910333945",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670605299060361",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "0a6a017f21bfb6b5",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "72005bda449bdc46940988e06fd62149"
+        },
+        "values": [
+          [
+            "1797670605299046941",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.4",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670609667137970",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "dec2ad68887849c4",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "fa87c5fbd5c3a290747b40d3bc3c7d65"
+        },
+        "values": [
+          [
+            "1797670609667119541",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "124.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670583811771968",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "29260ff2e1974d8f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "776c6ab6988beb469a1e33a64952f98b"
+        },
+        "values": [
+          [
+            "1797670583811762026",
+            "POST /ask 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "124.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670596741334465",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "576043bccad0141a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "3fe40f030c16b05ceb07acc1ad422850"
+        },
+        "values": [
+          [
+            "1797670596741320401",
+            "POST /rag 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "137.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670587905785777",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1061c60c6104e3f6",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "1f71b9dfb74c5288ffeea3efdb64de72"
+        },
+        "values": [
+          [
+            "1797670587905776183",
+            "POST /agent 200 outcome=ok duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "138.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670602263200375",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "3f41d1218bfe193f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "1d74c017e436d2d2ca4720b4c7a35d43"
+        },
+        "values": [
+          [
+            "1797670602263184629",
+            "POST /agent 200 outcome=ok duration=138ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670603296410421",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "9900d2030c4048fd",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "1058f3c659208323e4362e01a044b109"
+        },
+        "values": [
+          [
+            "1797670603296401189",
+            "POST /agent 200 outcome=ok duration=140ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000255",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "149.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670607960800381",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "I need help escalating my support ticket.",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "a0af7ec8fddf52d8",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "57",
+          "trace_id": "114dfeacacf98908e1c509d9bf8e0a06"
+        },
+        "values": [
+          [
+            "1797670607960788628",
+            "POST /agent 200 outcome=ok duration=150ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670616888512490",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "9f3c9cdd043b8819",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "598002b3c0ec33bbc180a40525d6c9ba"
+        },
+        "values": [
+          [
+            "1797670616888476176",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670604647580239",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "0f80705bc346db64",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "a4804e010c17b1dbe3772df8764f3538"
+        },
+        "values": [
+          [
+            "1797670604647569142",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670609994737280",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "6c2701f679768a5a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "10ad24b22e5ce2cfde92989d5de70c8f"
+        },
+        "values": [
+          [
+            "1797670609994724572",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.4",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670604977098887",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "2ec0212d36da389e",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "ea9c97aab1e846789fabcb5cb32c6897"
+        },
+        "values": [
+          [
+            "1797670604977084240",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670607279831815",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "b29e25f5cb281738",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "8e9ba340490fa6da24be8a20d15f332a"
+        },
+        "values": [
+          [
+            "1797670607279787400",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670592324382059",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "a7b50ec63b9807a8",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "55b84f9fd50a73353eb404f4921fd63c"
+        },
+        "values": [
+          [
+            "1797670592324368134",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670600342713033",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "033acf8a99b51eac",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "a5e751b598be9128a379484243f71488"
+        },
+        "values": [
+          [
+            "1797670600342699872",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670608956219719",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "fc669c1e7a1724eb",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "573205ab4773ab5d4f8488b7517c541c"
+        },
+        "values": [
+          [
+            "1797670608956208786",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670619802858669",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "046ec482cc0e25e3",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "b244e843890cc480c4defbec2c6875d0"
+        },
+        "values": [
+          [
+            "1797670619802846124",
+            "POST /ask 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "136.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670605639787855",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "ec1d6f89e2dffd75",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "a06385a63346f7877ee5e6a6d85e2f31"
+        },
+        "values": [
+          [
+            "1797670605639779734",
+            "POST /agent 200 outcome=ok duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670593327501012",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "232d994cc5c5f1dc",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "fbbae88d82213bf1a74eddfe5883f0e9"
+        },
+        "values": [
+          [
+            "1797670593327487198",
+            "POST /agent 200 outcome=ok duration=140ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670587566467558",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "60ce8c6fe0e09e07",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "5e1b42b1f472df5f82b164a85eec1a2c"
+        },
+        "values": [
+          [
+            "1797670587566458397",
+            "POST /agent 200 outcome=ok duration=140ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "143.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670614266771484",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "4eba1f5704af401c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "0212aa166ad33fc5f8aeb507d190e2cd"
+        },
+        "values": [
+          [
+            "1797670614266760269",
+            "POST /agent 200 outcome=ok duration=143ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000265",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "158.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670591008362951",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "519ad311b17b8d8a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "52",
+          "trace_id": "08a96e206472d746ba3ac30391d99f02"
+        },
+        "values": [
+          [
+            "1797670591008347220",
+            "POST /agent 200 outcome=ok duration=159ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002725",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670616571424391",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "bdeb708a4d84235d",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "de836d4d2218b5fb2d4469cb799c40ff"
+        },
+        "values": [
+          [
+            "1797670616571396206",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002725",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.909",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670604324265306",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "164861ba4447805c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "a9b306a80ce160fe16a5ba4e61bd4559"
+        },
+        "values": [
+          [
+            "1797670604324256747",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000275",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "123.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670601231690110",
+          "outcome": "ungrounded",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "730a969d80f46f34",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "cc3453399fc8ab8c8d0c053f26a4f94a"
+        },
+        "values": [
+          [
+            "1797670601231681375",
+            "POST /rag 200 outcome=ungrounded duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000275",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "136.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670587222229807",
+          "outcome": "ungrounded",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "f898d42c1c9718b6",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "d726f6198cc43fc35869228234b1b7a7"
+        },
+        "values": [
+          [
+            "1797670587222221892",
+            "POST /agent 200 outcome=ungrounded duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000275",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "138.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670588246274183",
+          "outcome": "ungrounded",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "c31ac9c2d38f6818",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "9f0bae834e075559e315a11ce3e81203"
+        },
+        "values": [
+          [
+            "1797670588246266631",
+            "POST /agent 200 outcome=ungrounded duration=138ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670597064039348",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "3c8e032db2ab3a38",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "873d0fcdacd7d4f30b08b540eeee7860"
+        },
+        "values": [
+          [
+            "1797670597064028924",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670614586978864",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "2ab3f647c9719bcc",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "5b7fca142eddf86b5c699ae8d8bed719"
+        },
+        "values": [
+          [
+            "1797670614586966010",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670617539948466",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1fc57d851a9a7699",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "974ad00c0dc887370a804988ab635ec7"
+        },
+        "values": [
+          [
+            "1797670617539938197",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670593650536404",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "274bdd3358eb89e1",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "73fc8d040f8d7dd30d8d4e4eccafa794"
+        },
+        "values": [
+          [
+            "1797670593650524717",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670585116191321",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "5dd1c85475e6d5ac",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "20624b3b3a8e6815a1534028f8869a95"
+        },
+        "values": [
+          [
+            "1797670585116175094",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670618225890692",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "467d4876e2581d62",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "2975a9b25de0730e27f28525346670a2"
+        },
+        "values": [
+          [
+            "1797670618225872965",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670605968435817",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "89bcd6d47a6fb30c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "b19d06df01c284dc3363b8d1c0956648"
+        },
+        "values": [
+          [
+            "1797670605968417828",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670598696043461",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "c88459ae4be31782",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "11145e6fd92b8c665e10a9ced1e7059b"
+        },
+        "values": [
+          [
+            "1797670598696029851",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "124.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670615247268481",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "0331398523bb991f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "ae521a0ee428c05d090f2a64166abf46"
+        },
+        "values": [
+          [
+            "1797670615247257932",
+            "POST /rag 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "137.4",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670608628620873",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "a97b4e43f578bf3c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "285e507129252dadd0a70ed5f20a9b61"
+        },
+        "values": [
+          [
+            "1797670608628609894",
+            "POST /agent 200 outcome=ok duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "138.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670616244806642",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "82df8bd220655eee",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "2ae8d9d784a20af13c3e8ed255001447"
+        },
+        "values": [
+          [
+            "1797670616244795792",
+            "POST /agent 200 outcome=ok duration=138ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "138.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670602949934162",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1a55a893bc83942e",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "42c2889a0284c2872aee0d1317dd1861"
+        },
+        "values": [
+          [
+            "1797670602949922067",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "138.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670592984935465",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "16df28fc92711cdf",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "9fd34ab8d1cd334a1ee0972537ca12aa"
+        },
+        "values": [
+          [
+            "1797670592984926532",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "146.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670602616522527",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "7b6c4ac5cb4847a9",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "f4a64ecc9e15500f571a5c3e14b0477b"
+        },
+        "values": [
+          [
+            "1797670602616511459",
+            "POST /agent 200 outcome=ok duration=147ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "149.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670590257411191",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "c9cbde5d13ecf5ef",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "2d93220090391990048b9a7bcae62c2d"
+        },
+        "values": [
+          [
+            "1797670590257387731",
+            "POST /agent 200 outcome=ok duration=150ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "170.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "3",
+          "observed_timestamp": "1797670586232598250",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "eda70ed92aa0890f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "78a6f0fcb4b57402210f0caaf04ea63f"
+        },
+        "values": [
+          [
+            "1797670586232589742",
+            "POST /agent 200 outcome=ok duration=171ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "174.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670590642458965",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "2044187ee162c1ff",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "3ccaf709ff0b20f08e725a97c5cc33a6"
+        },
+        "values": [
+          [
+            "1797670590642400792",
+            "POST /agent 200 outcome=ok duration=174ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002925",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "2223.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670596081664603",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "365e9ad0440d27d8",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "63",
+          "trace_id": "7538a03906d84751d9b5b34d2c66230e"
+        },
+        "values": [
+          [
+            "1797670596081653296",
+            "POST /rag 200 outcome=ok duration=2224ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670584132969474",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1a12f584e6082ef3",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "9614a82c6e1d1f0b79c3f7a57746af11"
+        },
+        "values": [
+          [
+            "1797670584132958233",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670600012318457",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "d6570c6543c5e3da",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "83ed91a08093d60562d3592ce9959c5a"
+        },
+        "values": [
+          [
+            "1797670600012284685",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670615570717200",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "0adcfd35f3bcd82a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "604d1c13bed6e43f9ef7065592178862"
+        },
+        "values": [
+          [
+            "1797670615570704974",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670589906239350",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "62ebbcb786eb5d8e",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "4073bb1cddc545ef4ad8ef62ff5362be"
+        },
+        "values": [
+          [
+            "1797670589906231004",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670611315500006",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "f1d60f496d74a1fd",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "4179db639c225ffc6f693c8b2a69550e"
+        },
+        "values": [
+          [
+            "1797670611315490100",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670613582590478",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "19a82e94f9a67b99",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "9533d607d49b9416f26b59db252207fe"
+        },
+        "values": [
+          [
+            "1797670613582581176",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670606633596123",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "2a34e99d10e5329a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "1bdef5084b1042f26a425ae3c3a1abb9"
+        },
+        "values": [
+          [
+            "1797670606633583551",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670615898822731",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "85d3c5a2d07f825c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "d5d10715cfd078e6d063295b423efdfa"
+        },
+        "values": [
+          [
+            "1797670615898813942",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670601919805118",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "384ae0f3817d020f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "f53edbd97e8aade8f6a6bd530cf4ada0"
+        },
+        "values": [
+          [
+            "1797670601919793393",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670610646183654",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "efd4cc8293696588",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "2a282cdc234029e7b1a08ab592ff59c5"
+        },
+        "values": [
+          [
+            "1797670610646169213",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670606952664197",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "7edd2fee21d1808a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "d8187beed0b19e391ed54ae2ae3992dc"
+        },
+        "values": [
+          [
+            "1797670606952654184",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.7",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670597393436179",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "eb4b5afabdf0e069",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "af3e5abc970ec6ff40d8d2416b892743"
+        },
+        "values": [
+          [
+            "1797670597393420099",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670599689759697",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "3249d14afcd74417",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "1de2b834efb7556d698870573bd58892"
+        },
+        "values": [
+          [
+            "1797670599689746222",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670584788927992",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "66c5d84e4991681f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "84f090afe5dd1eaf0679e355e7e34626"
+        },
+        "values": [
+          [
+            "1797670584788916640",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670591656896470",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "8bd021abb084bc4c",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "3e02281a86e763e4c0950a59c9c76530"
+        },
+        "values": [
+          [
+            "1797670591656884174",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "124.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670582708601843",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "5245a92b0ec23778",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "1dae9d268eb06d063b7d78ec320ca362"
+        },
+        "values": [
+          [
+            "1797670582708587450",
+            "POST /rag 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "137.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670603982130773",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "d1027ff23d342e56",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "53419033c4affbc6b3f1fc65a879fc5e"
+        },
+        "values": [
+          [
+            "1797670603982120995",
+            "POST /agent 200 outcome=ok duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "138.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670618567636641",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "d59a3625c12d2371",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "133aacfe858f5e8addc13784427461fa"
+        },
+        "values": [
+          [
+            "1797670618567626991",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670589256676013",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "e91df8fd27f70354",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "55a371955435aed474d43ce0ae0d0e96"
+        },
+        "values": [
+          [
+            "1797670589256666605",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670588587902278",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "f43cee7282679d96",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "cf3c505d40b8fab3f2cccb1834923af5"
+        },
+        "values": [
+          [
+            "1797670588587887479",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "142.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670599039405526",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "275c501e83d976f7",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "c9617247f985af02c13cdf0665f5b837"
+        },
+        "values": [
+          [
+            "1797670599039396655",
+            "POST /agent 200 outcome=ok duration=143ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "154.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670601593134887",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "How long does a billing issue take to resolve?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "b69e5e5fdd8446d1",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "4e42aedc6dd052407c1a41cc06695f44"
+        },
+        "values": [
+          [
+            "1797670601593116847",
+            "POST /agent 200 outcome=ok duration=154ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "172.4",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "3",
+          "observed_timestamp": "1797670609336704149",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "e0a8a6b9637aa4a8",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "c1fda0996da3481c90f72511788f6206"
+        },
+        "values": [
+          [
+            "1797670609336697124",
+            "POST /agent 200 outcome=ok duration=172ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "194.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670585516874826",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "50e9b113bb557295",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "a9dbd2f2d87134f16c9342fd5cbd4d3e"
+        },
+        "values": [
+          [
+            "1797670585516858887",
+            "POST /agent 200 outcome=ok duration=194ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000295",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "137.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670592002876047",
+          "outcome": "empty_answer",
+          "prompt_version": "v1",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "88333c9715de5190",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "64",
+          "trace_id": "053b619713e9d0f2cad7ad9f7b021e0a"
+        },
+        "values": [
+          [
+            "1797670592002869210",
+            "POST /agent 200 outcome=empty_answer duration=138ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670596410816730",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "000b8e91beb75875",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "55499a57690763a96a17130e880d7b33"
+        },
+        "values": [
+          [
+            "1797670596410805071",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "121.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670614915618901",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "6c9b2dc930f47ee6",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "fa987e26a2cd775e829a9a90447cf517"
+        },
+        "values": [
+          [
+            "1797670614915608743",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670592649776753",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "69c840e922834297",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "8dfa880251769b58f90371aea9966607"
+        },
+        "values": [
+          [
+            "1797670592649765453",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.1",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670599361691587",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "e2b8d8af275ffd23",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "be09d1963f9fe779523f00197e70fb27"
+        },
+        "values": [
+          [
+            "1797670599361678575",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670584459932995",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "107c5833e6d06829",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "e69f2c5920982c356df0db5ae9781a46"
+        },
+        "values": [
+          [
+            "1797670584459922380",
+            "POST /rag 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670607606563574",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "641b28abbc84f6fe",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "e75bcfb891d7f40f9bf9dbcb0506efbf"
+        },
+        "values": [
+          [
+            "1797670607606546850",
+            "POST /ask 200 outcome=ok duration=122ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "122.9",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670586879417507",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "ece6168f7c212d68",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "200ebfff37c002f41f027549a19fe8a8"
+        },
+        "values": [
+          [
+            "1797670586879406694",
+            "POST /ask 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.4",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670617214985651",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "bf45edc2318dd831",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "676ce19cf0d4602e92171f820b0a80b7"
+        },
+        "values": [
+          [
+            "1797670617214970958",
+            "POST /rag 200 outcome=ok duration=123ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "123.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670608287475877",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1b98583b6f9b7527",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "7c1dd8fbeb5959e42954132b86da1397"
+        },
+        "values": [
+          [
+            "1797670608287466811",
+            "POST /rag 200 outcome=ok duration=124ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "128.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670582390218149",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/rag",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "e612e9faac3a9c7d",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "fcb0e2a2d4d9c4754c1f62cbac887fc8"
+        },
+        "values": [
+          [
+            "1797670582389725874",
+            "POST /rag 200 outcome=ok duration=129ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670585857820065",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "90968ee71c477c55",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "7634af7cce2ffecd52c77ca8fe694143"
+        },
+        "values": [
+          [
+            "1797670585857811074",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "139",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670603637340737",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "443630bb33635f83",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "bb7fa7c405e674dd74a5be933b5fe129"
+        },
+        "values": [
+          [
+            "1797670603637331982",
+            "POST /agent 200 outcome=ok duration=139ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "143.2",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670613926940958",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "4bc143e1021a4f8f",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "a43c0550cbbaf86cb3c2efa533938170"
+        },
+        "values": [
+          [
+            "1797670613926922422",
+            "POST /agent 200 outcome=ok duration=143ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0002975",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "143.5",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670606314796155",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Why was I charged twice this month?",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "1b1331c16ee826e9",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "65",
+          "trace_id": "d2277b91416eccbe849caaf2f857e423"
+        },
+        "values": [
+          [
+            "1797670606314781113",
+            "POST /agent 200 outcome=ok duration=143ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0003075",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "151.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670617899248570",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can you explain your refund policy? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "4b6d45c375145f0a",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "69",
+          "trace_id": "7f1ec5b9f9430e3e2cfbf1adce1a4111"
+        },
+        "values": [
+          [
+            "1797670617899229902",
+            "POST /agent 200 outcome=ok duration=152ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000315",
+          "deployment_environment_name": "local",
+          "detected_level": "info",
+          "duration_ms": "137.3",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0.667",
+          "mcp_calls": "1",
+          "observed_timestamp": "1797670610990067094",
+          "outcome": "ok",
+          "prompt_version": "v1",
+          "question": "Can I get a refund for my recent purchase? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+          "retrieval_result": "ok",
+          "route": "/agent",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "9",
+          "severity_text": "INFO",
+          "span_id": "a80c217bd5f80644",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "72",
+          "trace_id": "2b113e6e8179bd13f807d1905d8e6249"
+        },
+        "values": [
+          [
+            "1797670610990059888",
+            "POST /agent 200 outcome=ok duration=137ms prompt=v1"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.000795",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "361.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670583276890550",
+          "outcome": "ungrounded",
+          "prompt_version": "v2",
+          "question": "Can I get a refund for my recent purchase?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "beaf44d17404ba76",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "156",
+          "trace_id": "8f31e19e3b9c99a6e4bb08dc48743515"
+        },
+        "values": [
+          [
+            "1797670583276878415",
+            "POST /ask 200 outcome=ungrounded duration=362ms prompt=v2"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0008925",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "361.8",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670600909683054",
+          "outcome": "ungrounded",
+          "prompt_version": "v2",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "6ff7520bf1b3e3b0",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "195",
+          "trace_id": "7181fbd8f655d501b69a7251fad1eafc"
+        },
+        "values": [
+          [
+            "1797670600909673102",
+            "POST /ask 200 outcome=ungrounded duration=362ms prompt=v2"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cost_usd": "0.0008925",
+          "deployment_environment_name": "local",
+          "detected_level": "warn",
+          "duration_ms": "363.6",
+          "event": "request_completed",
+          "flags": "3",
+          "groundedness": "0",
+          "mcp_calls": "0",
+          "observed_timestamp": "1797670619471699377",
+          "outcome": "ungrounded",
+          "prompt_version": "v2",
+          "question": "What is included in the Pro pricing plan?",
+          "retrieval_result": "ok",
+          "route": "/ask",
+          "scope_name": "customer-support-demo",
+          "service_instance_id": "539bf62f-93cd-4d93-9500-c445e5e2b448",
+          "service_name": "customer-support-demo",
+          "service_version": "1.0.0",
+          "severity_number": "13",
+          "severity_text": "WARN",
+          "span_id": "8d705db3e3cadc89",
+          "status": "200",
+          "telemetry_sdk_language": "python",
+          "telemetry_sdk_name": "opentelemetry",
+          "telemetry_sdk_version": "1.46.1",
+          "tokens": "195",
+          "trace_id": "925616baeadd0323832c2291e1ad2cb0"
+        },
+        "values": [
+          [
+            "1797670619471688071",
+            "POST /ask 200 outcome=ungrounded duration=364ms prompt=v2"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 1082878,
+        "linesProcessedPerSecond": 4612,
+        "totalBytesProcessed": 26059,
+        "totalLinesProcessed": 111,
+        "execTime": 0.024065,
+        "queueTime": 0,
+        "subqueries": 0,
+        "totalEntriesReturned": 100,
+        "splits": 0,
+        "shards": 1,
+        "totalPostFilterLines": 100,
+        "totalStructuredMetadataBytesProcessed": 20536
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "querierExecTime": 0.029
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 1,
+        "totalBatches": 2,
+        "totalLinesSent": 100,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": true,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 26059,
+            "headChunkLines": 111,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 100,
+            "headChunkStructuredMetadataBytes": 20536,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 295336,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        },
+        "recvWaitTime": 0.007434
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 1,
+          "entriesRequested": 1,
+          "entriesStored": 0,
+          "bytesReceived": 323,
+          "bytesSent": 0,
+          "requests": 1,
+          "downloadTime": 13497,
+          "queryLengthServed": 165000000000
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false,
+        "totalStreams": 0,
+        "chunkRefsLookupTime": 0,
+        "bloomFilterTime": 0
+      }
+    }
+  }
+}

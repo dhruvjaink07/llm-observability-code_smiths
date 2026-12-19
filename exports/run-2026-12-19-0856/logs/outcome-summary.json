@@ -1,0 +1,123 @@
+{
+  "window": "2026-12-19T08:56:15Z/08:58:30Z",
+  "request_count": 100,
+  "outcomes": {
+    "rate_limited": 1,
+    "no_answer": 1,
+    "ok": 91,
+    "ungrounded": 6,
+    "empty_answer": 1
+  },
+  "route_outcomes": {
+    "rate_limited|/ask": 1,
+    "no_answer|/rag": 1,
+    "ok|/rag": 28,
+    "ok|/ask": 31,
+    "ok|/agent": 32,
+    "ungrounded|/rag": 1,
+    "ungrounded|/agent": 2,
+    "empty_answer|/agent": 1,
+    "ungrounded|/ask": 3
+  },
+  "bad_requests": [
+    {
+      "ts": "1797670583276890550",
+      "route": "/ask",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "361.8",
+      "prompt_version": "v2",
+      "trace_id": "8f31e19e3b9c99a6e4bb08dc48743515",
+      "question": "Can I get a refund for my recent purchase?",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670583480822782",
+      "route": "/ask",
+      "outcome": "rate_limited",
+      "status": "429",
+      "duration_ms": "1.9",
+      "prompt_version": "v1",
+      "trace_id": "40b2bf28857b20e691c8ba669fa35052",
+      "question": null,
+      "groundedness": null
+    },
+    {
+      "ts": "1797670587222229807",
+      "route": "/agent",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "136.8",
+      "prompt_version": "v1",
+      "trace_id": "d726f6198cc43fc35869228234b1b7a7",
+      "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670588246274183",
+      "route": "/agent",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "138.3",
+      "prompt_version": "v1",
+      "trace_id": "9f0bae834e075559e315a11ce3e81203",
+      "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670592002876047",
+      "route": "/agent",
+      "outcome": "empty_answer",
+      "status": "200",
+      "duration_ms": "137.9",
+      "prompt_version": "v1",
+      "trace_id": "053b619713e9d0f2cad7ad9f7b021e0a",
+      "question": "What is included in the Pro pricing plan?",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670598046937794",
+      "route": "/rag",
+      "outcome": "no_answer",
+      "status": "200",
+      "duration_ms": "121.7",
+      "prompt_version": "v1",
+      "trace_id": "c1537c9861da0afe0efd92826f6f4222",
+      "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670600909683054",
+      "route": "/ask",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "361.8",
+      "prompt_version": "v2",
+      "trace_id": "7181fbd8f655d501b69a7251fad1eafc",
+      "question": "What is included in the Pro pricing plan?",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670601231690110",
+      "route": "/rag",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "123.2",
+      "prompt_version": "v1",
+      "trace_id": "cc3453399fc8ab8c8d0c053f26a4f94a",
+      "question": "What is included in the Pro pricing plan? You can reach me at [REDACTED_EMAIL] or [REDACTED_PHONE], my PAN is [REDACTED_PAN].",
+      "groundedness": "0"
+    },
+    {
+      "ts": "1797670619471699377",
+      "route": "/ask",
+      "outcome": "ungrounded",
+      "status": "200",
+      "duration_ms": "363.6",
+      "prompt_version": "v2",
+      "trace_id": "925616baeadd0323832c2291e1ad2cb0",
+      "question": "What is included in the Pro pricing plan?",
+      "groundedness": "0"
+    }
+  ]
+}

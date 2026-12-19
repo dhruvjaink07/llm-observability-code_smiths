@@ -1,0 +1,902 @@
+{
+  "traces": [
+    {
+      "traceID": "925616baeadd0323832c2291e1ad2cb0",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /ask",
+      "startTimeUnixNano": "1797670619107854676",
+      "durationMs": 363,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "8d705db3e3cadc89",
+            "startTimeUnixNano": "1797670619107854676",
+            "durationNanos": "363967637",
+            "attributes": [
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "8d705db3e3cadc89",
+              "startTimeUnixNano": "1797670619107854676",
+              "durationNanos": "363967637",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    },
+    {
+      "traceID": "c1fda0996da3481c90f72511788f6206",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /agent",
+      "startTimeUnixNano": "1797670609163637689",
+      "durationMs": 173,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "e0a8a6b9637aa4a8",
+            "startTimeUnixNano": "1797670609163637689",
+            "durationNanos": "173141420",
+            "attributes": [
+              {
+                "key": "llm_obs.mcp.retry_loop",
+                "value": {
+                  "boolValue": true
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "e0a8a6b9637aa4a8",
+              "startTimeUnixNano": "1797670609163637689",
+              "durationNanos": "173141420",
+              "attributes": [
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 8
+        },
+        "customer-support-mcp": {
+          "spanCount": 3
+        }
+      }
+    },
+    {
+      "traceID": "cc3453399fc8ab8c8d0c053f26a4f94a",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /rag",
+      "startTimeUnixNano": "1797670601108171146",
+      "durationMs": 123,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "730a969d80f46f34",
+            "startTimeUnixNano": "1797670601108171146",
+            "durationNanos": "123637042",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "730a969d80f46f34",
+              "startTimeUnixNano": "1797670601108171146",
+              "durationNanos": "123637042",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    },
+    {
+      "traceID": "7181fbd8f655d501b69a7251fad1eafc",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /ask",
+      "startTimeUnixNano": "1797670600547591563",
+      "durationMs": 362,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "6ff7520bf1b3e3b0",
+            "startTimeUnixNano": "1797670600547591563",
+            "durationNanos": "362216497",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "6ff7520bf1b3e3b0",
+              "startTimeUnixNano": "1797670600547591563",
+              "durationNanos": "362216497",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    },
+    {
+      "traceID": "c1537c9861da0afe0efd92826f6f4222",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /rag",
+      "startTimeUnixNano": "1797670597925010687",
+      "durationMs": 122,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "c66b5e54fbee0e2b",
+            "startTimeUnixNano": "1797670597925010687",
+            "durationNanos": "122013194",
+            "attributes": [
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "no_answer"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "c66b5e54fbee0e2b",
+              "startTimeUnixNano": "1797670597925010687",
+              "durationNanos": "122013194",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "no_answer"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    },
+    {
+      "traceID": "7538a03906d84751d9b5b34d2c66230e",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /rag",
+      "startTimeUnixNano": "1797670593857602052",
+      "durationMs": 2224,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "365e9ad0440d27d8",
+            "startTimeUnixNano": "1797670593857602052",
+            "durationNanos": "2224138956",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "365e9ad0440d27d8",
+              "startTimeUnixNano": "1797670593857602052",
+              "durationNanos": "2224138956",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    },
+    {
+      "traceID": "53b619713e9d0f2cad7ad9f7b021e0a",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /agent",
+      "startTimeUnixNano": "1797670591864641554",
+      "durationMs": 138,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "88333c9715de5190",
+            "startTimeUnixNano": "1797670591864641554",
+            "durationNanos": "138301774",
+            "attributes": [
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "empty_answer"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "88333c9715de5190",
+              "startTimeUnixNano": "1797670591864641554",
+              "durationNanos": "138301774",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "empty_answer"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 6
+        },
+        "customer-support-mcp": {
+          "spanCount": 1
+        }
+      }
+    },
+    {
+      "traceID": "9f0bae834e075559e315a11ce3e81203",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /agent",
+      "startTimeUnixNano": "1797670588107749293",
+      "durationMs": 138,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "c31ac9c2d38f6818",
+            "startTimeUnixNano": "1797670588107749293",
+            "durationNanos": "138590662",
+            "attributes": [
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "c31ac9c2d38f6818",
+              "startTimeUnixNano": "1797670588107749293",
+              "durationNanos": "138590662",
+              "attributes": [
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 6
+        },
+        "customer-support-mcp": {
+          "spanCount": 1
+        }
+      }
+    },
+    {
+      "traceID": "d726f6198cc43fc35869228234b1b7a7",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /agent",
+      "startTimeUnixNano": "1797670587085025813",
+      "durationMs": 137,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "f898d42c1c9718b6",
+            "startTimeUnixNano": "1797670587085025813",
+            "durationNanos": "137284342",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "f898d42c1c9718b6",
+              "startTimeUnixNano": "1797670587085025813",
+              "durationNanos": "137284342",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 6
+        },
+        "customer-support-mcp": {
+          "spanCount": 1
+        }
+      }
+    },
+    {
+      "traceID": "78a6f0fcb4b57402210f0caaf04ea63f",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /agent",
+      "startTimeUnixNano": "1797670586061557618",
+      "durationMs": 171,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "eda70ed92aa0890f",
+            "startTimeUnixNano": "1797670586061557618",
+            "durationNanos": "171121222",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.mcp.retry_loop",
+                "value": {
+                  "boolValue": true
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "eda70ed92aa0890f",
+              "startTimeUnixNano": "1797670586061557618",
+              "durationNanos": "171121222",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 8
+        },
+        "customer-support-mcp": {
+          "spanCount": 3
+        }
+      }
+    },
+    {
+      "traceID": "40b2bf28857b20e691c8ba669fa35052",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /ask",
+      "startTimeUnixNano": "1797670583478798552",
+      "durationMs": 2,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "5465aa4bb82b53d7",
+            "startTimeUnixNano": "1797670583478798552",
+            "durationNanos": "2142487",
+            "attributes": [
+              {
+                "key": "http.response.status_code",
+                "value": {
+                  "intValue": "429"
+                }
+              },
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "5465aa4bb82b53d7",
+              "startTimeUnixNano": "1797670583478798552",
+              "durationNanos": "2142487",
+              "attributes": [
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "429"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 1
+        }
+      }
+    },
+    {
+      "traceID": "8f31e19e3b9c99a6e4bb08dc48743515",
+      "rootServiceName": "customer-support-demo",
+      "rootTraceName": "POST /ask",
+      "startTimeUnixNano": "1797670582914819631",
+      "durationMs": 362,
+      "spanSet": {
+        "spans": [
+          {
+            "spanID": "beaf44d17404ba76",
+            "startTimeUnixNano": "1797670582914819631",
+            "durationNanos": "362164166",
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "customer-support-demo"
+                }
+              },
+              {
+                "key": "llm_obs.outcome",
+                "value": {
+                  "stringValue": "ungrounded"
+                }
+              },
+              {
+                "key": "kind",
+                "value": {
+                  "stringValue": "server"
+                }
+              }
+            ]
+          }
+        ],
+        "matched": 1
+      },
+      "spanSets": [
+        {
+          "spans": [
+            {
+              "spanID": "beaf44d17404ba76",
+              "startTimeUnixNano": "1797670582914819631",
+              "durationNanos": "362164166",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "customer-support-demo"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "ungrounded"
+                  }
+                },
+                {
+                  "key": "kind",
+                  "value": {
+                    "stringValue": "server"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 1
+        }
+      ],
+      "serviceStats": {
+        "customer-support-demo": {
+          "spanCount": 5
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "inspectedBytes": "25933",
+    "totalBlocks": 1,
+    "completedJobs": 1,
+    "totalJobs": 1,
+    "totalBlockBytes": "43149"
+  }
+}
