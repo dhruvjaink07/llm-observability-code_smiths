@@ -4,6 +4,10 @@
 
 Each issue has exactly two evidence screenshots below; full exports and metadata are under `exports/` (see `EVIDENCE.md` in each run folder) and the PR #2 evidence bundle.
 
+### Slack Notification:
+![Uploading image.png…]()
+
+
 ### Issue 1 — Slow RAG retrieval (2.1 s sleep before embedding/scoring)
 
 `slow_rag`: `retrieval knowledge_base` span 2102 ms in a 2224 ms `/rag` request; p99 2.33 s while p95 stays ~10 ms. Evidence: [`exports/run-2026-12-19-0856/EVIDENCE.md`](exports/run-2026-12-19-0856/EVIDENCE.md).
