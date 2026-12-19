@@ -16,7 +16,7 @@
   "graphTooltip": 1,
   "schemaVersion": 41,
   "version": 1,
-  "refresh": "10s",
+  "refresh": "5s",
   "time": {
     "from": "now-30m",
     "to": "now"
@@ -118,7 +118,7 @@
       "title": "Alert rules",
       "type": "link",
       "icon": "bolt",
-      "url": "/alerting/list?search=customer-support",
+      "url": "/alerting/list?search=label%3Aapp%3Dcustomer-support",
       "targetBlank": true,
       "tags": [],
       "asDropdown": false,
@@ -200,7 +200,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -217,7 +217,7 @@
       "gridPos": {
         "x": 0,
         "y": 1,
-        "w": 3,
+        "w": 6,
         "h": 4
       }
     },
@@ -274,7 +274,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -289,9 +289,9 @@
       },
       "id": 3,
       "gridPos": {
-        "x": 3,
+        "x": 6,
         "y": 1,
-        "w": 3,
+        "w": 6,
         "h": 4
       }
     },
@@ -348,7 +348,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -363,9 +363,9 @@
       },
       "id": 4,
       "gridPos": {
-        "x": 6,
+        "x": 12,
         "y": 1,
-        "w": 3,
+        "w": 6,
         "h": 4
       }
     },
@@ -422,7 +422,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -437,9 +437,9 @@
       },
       "id": 5,
       "gridPos": {
-        "x": 9,
+        "x": 18,
         "y": 1,
-        "w": 3,
+        "w": 6,
         "h": 4
       }
     },
@@ -496,7 +496,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -511,9 +511,9 @@
       },
       "id": 6,
       "gridPos": {
-        "x": 12,
-        "y": 1,
-        "w": 3,
+        "x": 0,
+        "y": 5,
+        "w": 6,
         "h": 4
       }
     },
@@ -562,7 +562,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -577,9 +577,9 @@
       },
       "id": 7,
       "gridPos": {
-        "x": 15,
-        "y": 1,
-        "w": 3,
+        "x": 6,
+        "y": 5,
+        "w": 6,
         "h": 4
       }
     },
@@ -628,7 +628,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -643,9 +643,9 @@
       },
       "id": 8,
       "gridPos": {
-        "x": 18,
-        "y": 1,
-        "w": 3,
+        "x": 12,
+        "y": 5,
+        "w": 6,
         "h": 4
       }
     },
@@ -702,7 +702,7 @@
       },
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "textMode": "value",
@@ -717,9 +717,9 @@
       },
       "id": 9,
       "gridPos": {
-        "x": 21,
-        "y": 1,
-        "w": 3,
+        "x": 18,
+        "y": 5,
+        "w": 6,
         "h": 4
       }
     },
@@ -748,7 +748,7 @@
       "id": 10,
       "gridPos": {
         "x": 0,
-        "y": 5,
+        "y": 9,
         "w": 8,
         "h": 9
       }
@@ -940,7 +940,7 @@
       "id": 11,
       "gridPos": {
         "x": 8,
-        "y": 5,
+        "y": 9,
         "w": 10,
         "h": 9
       }
@@ -1074,7 +1074,7 @@
       "id": 12,
       "gridPos": {
         "x": 18,
-        "y": 5,
+        "y": 9,
         "w": 6,
         "h": 9
       }
@@ -1087,7 +1087,7 @@
       "id": 13,
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 18,
         "w": 24,
         "h": 1
       }
@@ -1220,7 +1220,7 @@
       "id": 14,
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 19,
         "w": 8,
         "h": 9
       }
@@ -1251,10 +1251,10 @@
         "defaults": {
           "unit": "reqps",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -1265,7 +1265,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -1383,7 +1383,7 @@
       "id": 15,
       "gridPos": {
         "x": 8,
-        "y": 15,
+        "y": 19,
         "w": 8,
         "h": 9
       }
@@ -1547,7 +1547,7 @@
       "id": 16,
       "gridPos": {
         "x": 16,
-        "y": 15,
+        "y": 19,
         "w": 8,
         "h": 9
       }
@@ -1560,7 +1560,7 @@
       "id": 17,
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 28,
         "w": 24,
         "h": 1
       }
@@ -1694,7 +1694,7 @@
       "id": 18,
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 29,
         "w": 8,
         "h": 9
       }
@@ -1851,7 +1851,7 @@
       "id": 19,
       "gridPos": {
         "x": 8,
-        "y": 25,
+        "y": 29,
         "w": 8,
         "h": 9
       }
@@ -1969,7 +1969,7 @@
       "id": 20,
       "gridPos": {
         "x": 16,
-        "y": 25,
+        "y": 29,
         "w": 8,
         "h": 9
       }
@@ -2103,7 +2103,7 @@
       "id": 21,
       "gridPos": {
         "x": 0,
-        "y": 34,
+        "y": 38,
         "w": 8,
         "h": 9
       }
@@ -2236,7 +2236,7 @@
       "id": 22,
       "gridPos": {
         "x": 8,
-        "y": 34,
+        "y": 38,
         "w": 8,
         "h": 9
       }
@@ -2369,7 +2369,7 @@
       "id": 23,
       "gridPos": {
         "x": 16,
-        "y": 34,
+        "y": 38,
         "w": 8,
         "h": 9
       }
@@ -2382,7 +2382,7 @@
       "id": 24,
       "gridPos": {
         "x": 0,
-        "y": 43,
+        "y": 47,
         "w": 24,
         "h": 1
       }
@@ -2635,7 +2635,7 @@
       "id": 25,
       "gridPos": {
         "x": 0,
-        "y": 44,
+        "y": 48,
         "w": 16,
         "h": 6
       }
@@ -2828,7 +2828,7 @@
       "id": 26,
       "gridPos": {
         "x": 16,
-        "y": 44,
+        "y": 48,
         "w": 8,
         "h": 6
       }
@@ -2962,7 +2962,7 @@
       "id": 27,
       "gridPos": {
         "x": 0,
-        "y": 50,
+        "y": 54,
         "w": 8,
         "h": 9
       }
@@ -3096,7 +3096,7 @@
       "id": 28,
       "gridPos": {
         "x": 8,
-        "y": 50,
+        "y": 54,
         "w": 8,
         "h": 9
       }
@@ -3204,7 +3204,7 @@
       "id": 29,
       "gridPos": {
         "x": 16,
-        "y": 50,
+        "y": 54,
         "w": 8,
         "h": 9
       }
@@ -3217,7 +3217,7 @@
       "id": 30,
       "gridPos": {
         "x": 0,
-        "y": 59,
+        "y": 63,
         "w": 24,
         "h": 1
       }
@@ -3353,7 +3353,7 @@
       "id": 31,
       "gridPos": {
         "x": 0,
-        "y": 60,
+        "y": 64,
         "w": 8,
         "h": 9
       }
@@ -3384,10 +3384,10 @@
         "defaults": {
           "unit": "reqps",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -3398,7 +3398,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -3486,7 +3486,7 @@
       "id": 32,
       "gridPos": {
         "x": 8,
-        "y": 60,
+        "y": 64,
         "w": 8,
         "h": 9
       }
@@ -3620,7 +3620,7 @@
       "id": 33,
       "gridPos": {
         "x": 16,
-        "y": 60,
+        "y": 64,
         "w": 8,
         "h": 9
       }
@@ -3633,7 +3633,7 @@
       "id": 34,
       "gridPos": {
         "x": 0,
-        "y": 69,
+        "y": 73,
         "w": 24,
         "h": 1
       }
@@ -3766,7 +3766,7 @@
       "id": 35,
       "gridPos": {
         "x": 0,
-        "y": 70,
+        "y": 74,
         "w": 6,
         "h": 9
       }
@@ -3899,7 +3899,7 @@
       "id": 36,
       "gridPos": {
         "x": 6,
-        "y": 70,
+        "y": 74,
         "w": 6,
         "h": 9
       }
@@ -4033,7 +4033,7 @@
       "id": 37,
       "gridPos": {
         "x": 12,
-        "y": 70,
+        "y": 74,
         "w": 6,
         "h": 9
       }
@@ -4064,10 +4064,10 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -4078,7 +4078,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -4165,7 +4165,7 @@
       "id": 38,
       "gridPos": {
         "x": 18,
-        "y": 70,
+        "y": 74,
         "w": 6,
         "h": 9
       }
@@ -4178,7 +4178,7 @@
       "id": 39,
       "gridPos": {
         "x": 0,
-        "y": 79,
+        "y": 83,
         "w": 24,
         "h": 1
       }
@@ -4208,10 +4208,10 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -4222,7 +4222,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -4309,10 +4309,11 @@
       "id": 40,
       "gridPos": {
         "x": 0,
-        "y": 80,
+        "y": 84,
         "w": 8,
         "h": 9
-      }
+      },
+      "interval": "15s"
     },
     {
       "type": "timeseries",
@@ -4339,10 +4340,10 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -4353,7 +4354,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -4440,10 +4441,11 @@
       "id": 41,
       "gridPos": {
         "x": 8,
-        "y": 80,
+        "y": 84,
         "w": 8,
         "h": 9
-      }
+      },
+      "interval": "15s"
     },
     {
       "type": "timeseries",
@@ -4471,10 +4473,10 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -4485,7 +4487,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -4602,7 +4604,7 @@
       "id": 42,
       "gridPos": {
         "x": 16,
-        "y": 80,
+        "y": 84,
         "w": 8,
         "h": 9
       }
@@ -4645,7 +4647,7 @@
       "id": 43,
       "gridPos": {
         "x": 0,
-        "y": 89,
+        "y": 93,
         "w": 12,
         "h": 10
       }
@@ -4688,7 +4690,7 @@
       "id": 44,
       "gridPos": {
         "x": 12,
-        "y": 89,
+        "y": 93,
         "w": 12,
         "h": 10
       }
@@ -4701,7 +4703,7 @@
       "id": 45,
       "gridPos": {
         "x": 0,
-        "y": 99,
+        "y": 103,
         "w": 24,
         "h": 1
       }
@@ -4814,7 +4816,7 @@
       "id": 46,
       "gridPos": {
         "x": 0,
-        "y": 100,
+        "y": 104,
         "w": 12,
         "h": 10
       }
@@ -4927,7 +4929,7 @@
       "id": 47,
       "gridPos": {
         "x": 12,
-        "y": 100,
+        "y": 104,
         "w": 12,
         "h": 10
       }
@@ -5040,7 +5042,7 @@
       "id": 48,
       "gridPos": {
         "x": 0,
-        "y": 110,
+        "y": 114,
         "w": 12,
         "h": 10
       }
@@ -5067,7 +5069,7 @@
       "id": 49,
       "gridPos": {
         "x": 12,
-        "y": 110,
+        "y": 114,
         "w": 12,
         "h": 10
       }
@@ -5080,7 +5082,7 @@
       "id": 50,
       "gridPos": {
         "x": 0,
-        "y": 120,
+        "y": 124,
         "w": 24,
         "h": 1
       }
@@ -5146,7 +5148,7 @@
       "id": 51,
       "gridPos": {
         "x": 0,
-        "y": 121,
+        "y": 125,
         "w": 4,
         "h": 9
       }
@@ -5212,7 +5214,7 @@
       "id": 52,
       "gridPos": {
         "x": 4,
-        "y": 121,
+        "y": 125,
         "w": 4,
         "h": 9
       }
@@ -5342,7 +5344,7 @@
       "id": 53,
       "gridPos": {
         "x": 8,
-        "y": 121,
+        "y": 125,
         "w": 8,
         "h": 9
       }
@@ -5373,10 +5375,10 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 0,
-            "fillOpacity": 80,
-            "showPoints": "never",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
             "spanNulls": false,
             "lineInterpolation": "linear",
             "gradientMode": "none",
@@ -5387,7 +5389,7 @@
               "type": "linear"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
@@ -5534,7 +5536,7 @@
       "id": 54,
       "gridPos": {
         "x": 16,
-        "y": 121,
+        "y": 125,
         "w": 8,
         "h": 9
       }
@@ -5619,7 +5621,7 @@
       "id": 55,
       "gridPos": {
         "x": 0,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }
@@ -5688,7 +5690,7 @@
       "id": 56,
       "gridPos": {
         "x": 4,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }
@@ -5762,7 +5764,7 @@
       "id": 57,
       "gridPos": {
         "x": 8,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }
@@ -5832,7 +5834,7 @@
       "id": 58,
       "gridPos": {
         "x": 12,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }
@@ -5898,7 +5900,7 @@
       "id": 59,
       "gridPos": {
         "x": 16,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }
@@ -5964,7 +5966,7 @@
       "id": 60,
       "gridPos": {
         "x": 20,
-        "y": 130,
+        "y": 134,
         "w": 4,
         "h": 5
       }

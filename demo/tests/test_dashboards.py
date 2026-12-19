@@ -61,3 +61,32 @@ def test_every_alert_links_to_an_existing_panel_traces_and_logs():
     for annotation in ("summary", "description", "traces", "logs"):
         found = re.findall(rf"^      {annotation}: ", ALERTS, re.MULTILINE)
         assert len(found) == len(rules), annotation
+
+
+def test_each_known_issue_goes_to_one_person_in_slack():
+    found = re.findall(r'^      team: (\w+)\n      issue: "Issue (\d)', ALERTS, re.MULTILINE)
+    owners = {number: team for team, number in found}
+    assert owners == {
+        "1": "devops",
+        "3": "devops",
+        "4": "devops",
+        "2": "sde",
+        "5": "sde",
+        "6": "sde",
+    }
+
+
+def test_slack_webhook_is_not_committed():
+    slack = (REPO / "dashboards/provisioning/alerting/slack.yaml").read_text(encoding="utf-8")
+    example = (REPO / ".env.example").read_text(encoding="utf-8")
+    assert "url: $SLACK_WEBHOOK_URL" in slack
+    assert "hooks.slack.com" not in slack + example
+
+
+def test_at_most_two_bar_charts():
+    bars = [
+        p["title"]
+        for p in PANELS
+        if p.get("fieldConfig", {}).get("defaults", {}).get("custom", {}).get("drawStyle") == "bars"
+    ]
+    assert len(bars) <= 2, bars

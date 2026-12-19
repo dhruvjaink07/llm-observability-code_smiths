@@ -1,0 +1,59 @@
+# Sends the six customer-support issues to Slack and mentions the right person.
+#
+# Rules opt in with the labels "team" (who) and "issue" (message title). All
+# other rules stay in Grafana only. The webhook is a secret: it lives in .env.
+apiVersion: 1
+contactPoints:
+- orgId: 1
+  name: slack-devops
+  receivers:
+  - uid: slack-devops
+    type: slack
+    # Faults only: no second message when the alert clears.
+    disableResolveMessage: true
+    settings:
+      url: $SLACK_WEBHOOK_URL
+      username: Grafana LLM Observability
+      title: '{{ template "cs.slack.title" . }}'
+      text: '{{ template "cs.slack.text" . }}'
+      mentionUsers: $SLACK_DEVOPS_USER_ID
+- orgId: 1
+  name: slack-sde
+  receivers:
+  - uid: slack-sde
+    type: slack
+    disableResolveMessage: true
+    settings:
+      url: $SLACK_WEBHOOK_URL
+      username: Grafana LLM Observability
+      title: '{{ template "cs.slack.title" . }}'
+      text: '{{ template "cs.slack.text" . }}'
+      mentionUsers: $SLACK_SDE_USER_ID
+policies:
+- orgId: 1
+  receiver: empty
+  group_by: [grafana_folder, alertname]
+  routes:
+  # One message per issue, even when two rules detect the same one.
+  - receiver: slack-devops
+    object_matchers: [[team, "=", devops]]
+    group_by: [issue]
+    group_wait: 10s
+    group_interval: 5m
+    repeat_interval: 4h
+  - receiver: slack-sde
+    object_matchers: [[team, "=", sde]]
+    group_by: [issue]
+    group_wait: 10s
+    group_interval: 5m
+    repeat_interval: 4h
+templates:
+- orgId: 1
+  name: customer-support-slack
+  template: |
+    {{ define "cs.slack.title" }}:rotating_light: {{ .CommonLabels.issue }}{{ end }}
+    {{ define "cs.slack.text" }}{{ range .Alerts.Firing }}*Impact:* {{ .Annotations.summary }}
+    {{ .Annotations.metrics }}
+    {{ end }}{{ with index .Alerts 0 }}*Root cause:* {{ .Annotations.root_cause }}
+    *Next step:* {{ .Annotations.next_step }}
+    <{{ .Annotations.panel }}|Dashboard panel>  |  <{{ .Annotations.traces }}|Traces>  |  <{{ .Annotations.logs }}|Logs>{{ end }}{{ end }}

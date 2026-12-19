@@ -118,6 +118,7 @@ Request metrics come from the application, so sampling does not affect them. The
 | Slow requests (p95) | p95 above 1.5 s on a route | warning |
 | Slow RAG retrieval | p95 retrieval above 1 s | warning |
 | Silent failures | More than 20% of HTTP 200 answers are bad | critical |
+| Empty answers (HTTP 200) | More than 10% of HTTP 200 answers are blank | critical |
 | Poor retrieval quality | More than 20% of retrievals are empty or off topic | warning |
 | Runaway MCP retry loop | Two or more looping requests in 5 minutes | critical |
 | Prompt v2 cost regression | v2 costs over 2x v1 per request | warning |
@@ -127,7 +128,18 @@ Request metrics come from the application, so sampling does not affect them. The
 
 Ratio alerts also need a minimum number of events, so one bad request during quiet hours does not page anyone. Each alert links to its dashboard panel, the matching traces and the matching logs.
 
-No notification channel is configured. Add a contact point under **Alerting → Contact points** to send alerts to Slack, email or a webhook.
+### Slack
+
+The six known issues are sent to Slack. Each message mentions one person and holds the impact, two or three metrics, the root cause, the next step, and links to the panel, traces and logs.
+
+| Person | Issues |
+| --- | --- |
+| DevOps (speed and capacity) | 1 Slow RAG retrieval, 3 MCP retry loop, 4 HTTP 429 rate limiting |
+| SDE (answer quality) | 2 Irrelevant context, 5 Empty answers, 6 Prompt v2 regression |
+
+Set `SLACK_WEBHOOK_URL`, `SLACK_DEVOPS_USER_ID` and `SLACK_SDE_USER_ID` in `.env`, then run `docker compose up -d`. The webhook is a secret, so never commit it. Without it, alerts stay in Grafana.
+
+Routing is in [slack.yaml](../dashboards/provisioning/alerting/slack.yaml). A rule is sent when it has a `team` label (`devops` or `sde`) and an `issue` label. The other rules are shown in Grafana only. The root-cause text is written in advance for each rule; the numbers are live. An issue that is still firing is repeated after four hours, and there is no message when it clears.
 
 ## Grafana MCP
 
@@ -151,24 +163,28 @@ Example question for the assistant: *"Something is wrong with the customer-suppo
 | `silent_bad` | All HTTP 200, `empty_answer` rises | `llm_obs.answer.characters` is 0 |
 | `v2_regression` | v2 cost about 3x, groundedness near 0 | `prompt.version` is `v2`, outcome `ungrounded` |
 
-Run some healthy traffic first, so there is a baseline to compare with. Stop `traffic.py` before you inject a fault: it clears the active fault at random while it runs. Then hold one fault for three minutes (PowerShell):
+### Inject a fault on demand
 
-```powershell
-$fault = "slow_rag"
-$seconds = 180
-$api = "http://127.0.0.1:8000"
-$json = @{ ContentType = "application/json"; Method = "Post" }
-Invoke-RestMethod "$api/admin/chaos" @json -Body (@{ profile = $fault } | ConvertTo-Json)
-$end = (Get-Date).AddSeconds($seconds)
-while ((Get-Date) -lt $end) {
-    foreach ($route in "ask", "rag", "agent") {
-        try { $null = Invoke-RestMethod "$api/$route" @json -Body '{"question":"Can you explain your refund policy?"}' } catch {}
-    }
-}
-Invoke-RestMethod "$api/admin/chaos" @json -Body '{"profile":null}'
-```
+Each command sends three seconds of healthy traffic, switches the fault on, prints the exact time, and clears the fault at the end (also after Ctrl+C).
 
-Alerts need about one to two minutes of fault traffic before they fire.
+| # | Issue | Command |
+| --- | --- | --- |
+| 1 | Slow RAG retrieval | `uv run python demo/demo/fault.py slow_rag` |
+| 2 | Irrelevant context | `uv run python demo/demo/fault.py poor_retrieval` |
+| 3 | MCP retry loop | `uv run python demo/demo/fault.py mcp_retry_loop` |
+| 4 | HTTP 429 rate limiting | `uv run python demo/demo/fault.py rate_limit` |
+| 5 | Empty answers | `uv run python demo/demo/fault.py silent_bad` |
+| 6 | Prompt v2 regression | `uv run python demo/demo/fault.py v2_regression` |
+| | All six at once | `uv run python demo/demo/fault.py all` |
+| | All six, one after another | `uv run python demo/demo/fault.py tour` |
+| | Healthy traffic only | `uv run python demo/demo/fault.py healthy` |
+| | Clear a fault left on | `uv run python demo/demo/fault.py off` |
+
+The numbers 1 to 6 work as names, and `--seconds 60` changes the duration. Faults run for two minutes by default, long enough for the alerts to fire.
+
+In a test of `all`, every fault reached Prometheus within 6 seconds, the alerts were pending within about 20 seconds, and they fired after about 80 seconds. Failed traces appear after the 6-second sampling wait.
+
+The app holds one fault at a time, so `all` rotates through them every few seconds. Any other traffic you send meanwhile is affected too.
 
 ## Known issues in the demo app
 
