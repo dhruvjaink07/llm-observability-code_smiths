@@ -1,50 +1,12 @@
 # LLM Observability Starter Kit
 
-A lightweight, self-hosted observability starter kit for LLM applications. Monitor traces, model usage, latency, errors, and AI workflows locally using OpenTelemetry and Grafana.
-
-The project helps developers understand what happens inside their AI applications, troubleshoot issues, and explore LLM observability without depending on external monitoring platforms.
-
-## The Problem
-
-Teams building AI applications often lack visibility into their systems:
-
-- **Limited visibility:** It is difficult to understand what happens inside LLM calls, chains, and tool executions.
-- **Debugging challenges:** Slow responses, failed requests, and unexpected model behavior are difficult to investigate.
-- **Usage and cost tracking:** Developers need visibility into token usage and estimated model costs.
-- **Lack of centralized monitoring:** Teams need a shared place to inspect traces, metrics, and logs.
-- **Vendor dependency:** Teams may prefer to keep their observability data within their own infrastructure.
-
-## Architecture
-
-The starter kit uses OpenTelemetry and the lightweight `grafana/otel-lgtm` stack.
-
-```mermaid
-flowchart LR
-    A["FastAPI Support AI<br/>/ask · /rag · /agent · MCP"] --> B["OpenTelemetry + llm_obs SDK"]
-    B --> C["OTLP<br/>4317 / 4318"]
-    C --> D["Grafana OTel LGTM"]
-    D --> E["Grafana<br/>Dashboards and Exploration"]
-    F["Developers"] --> E
-```
-
-The `grafana/otel-lgtm` container provides a local observability stack with Grafana, Tempo, Loki, Prometheus, and an OpenTelemetry Collector.
-
-## Quick Start
-
 ### Prerequisites
 
 - Docker Desktop
 - Python 3.11+
 - Git
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/grafanamumbai/llm-observability-starter.git
-cd llm-observability-starter
-```
-
-### 2. Configure environment variables (optional)
+### 1. Configure environment variables (optional)
 
 `LLM_MODE=mock` is enabled by default so no OpenAI API key is required. Optionally copy `.env.example`:
 
@@ -52,7 +14,7 @@ cd llm-observability-starter
 cp .env.example .env
 ```
 
-### 3. Start the stack
+### 2. Start the stack
 
 ```bash
 docker compose up --build -d
@@ -62,7 +24,7 @@ docker compose up --build -d
 
 This starts the lightweight `grafana/otel-lgtm` stack and the offline `demo-app` (`http://localhost:8000`).
 
-### 4. Generate traffic & explore Grafana
+### 3. Generate traffic & explore Grafana
 
 ```bash
 uv run python demo/demo/traffic.py --requests 100 --interval 0.2
