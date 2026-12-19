@@ -2,6 +2,11 @@ services:
   otel-lgtm:
     image: grafana/otel-lgtm:latest
     mem_limit: 1g
+    environment:
+      # Grafana needs a valid URL to start; without a webhook, Slack stays silent.
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-http://localhost:9/slack-not-configured}
+      SLACK_DEVOPS_USER_ID: ${SLACK_DEVOPS_USER_ID:-}
+      SLACK_SDE_USER_ID: ${SLACK_SDE_USER_ID:-}
     ports:
       - "3000:3000"
       - "4317:4317"
@@ -12,6 +17,7 @@ services:
       # Single files, so the image's own dashboards stay available.
       - ./dashboards/provisioning/dashboards/llm-observability.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/llm-observability.yaml:ro
       - ./dashboards/provisioning/alerting/llm-observability.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/llm-observability.yaml:ro
+      - ./dashboards/provisioning/alerting/slack.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/slack.yaml:ro
       - ./dashboards/json:/otel-lgtm/llm-observability-dashboards:ro
 
   demo-app:

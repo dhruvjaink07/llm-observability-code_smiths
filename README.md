@@ -70,6 +70,8 @@ uv run python demo/demo/traffic.py --requests 100 --interval 0.2
 
 Open Grafana at **http://localhost:3000** (`admin` / `admin`) or Swagger API docs at **http://localhost:8000/docs**. The dashboard is at **http://localhost:3000/d/llm-observability**.
 
+To inject a known fault (the traffic simulator adds them at random), run `uv run python demo/demo/fault.py all`, or name one, such as `slow_rag`.
+
 For a detailed walkthrough, see [docs/demo-guide.md](docs/demo-guide.md). For the dashboard, alerts, sampling, PII masking and fault investigation, see [docs/observability.md](docs/observability.md).
 
 ## Instrumentation
