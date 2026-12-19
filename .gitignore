@@ -20,3 +20,4 @@ dist/
 # IDE
 .vscode/settings.json
 .idea/
+/context-repo/

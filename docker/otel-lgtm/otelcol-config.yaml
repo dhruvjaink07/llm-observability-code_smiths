@@ -17,6 +17,14 @@ receivers:
           static_configs:
             - targets: ["127.0.0.1:8888"]
 
+  # Synthetic check: calls the app from outside, so an app that is down (and
+  # therefore sends no telemetry) is still noticed.
+  http_check:
+    collection_interval: 10s
+    targets:
+      - endpoint: ${env:DEMO_APP_HEALTH_URL:-http://demo-app:8000/health}
+        method: GET
+
 extensions:
   health_check:
     endpoint: 0.0.0.0:13133
@@ -25,13 +33,105 @@ extensions:
 processors:
   batch:
 
-  # ATTENDEE TODO:
-  # Add a tail_sampling processor here.
-  # Experiment with sampling policies to retain important traces.
+  # Traces get their own batchers on each side of sampling. Comparing their byte
+  # counters gives the before/after saving shown on the dashboard.
+  batch/received:
+  batch/sampled:
 
-  # ATTENDEE TODO:
-  # Add PII redaction processors here.
-  # Protect sensitive information in trace and log attributes.
+  # Second redaction layer, for anything the application SDK did not mask.
+  # Keep the patterns in step with sdk/llm_obs/redaction.py.
+  # error_mode "propagate" drops data that cannot be redacted: losing a span is
+  # better than storing personal data.
+  transform/pii:
+    error_mode: propagate
+    trace_statements:
+      - context: span
+        statements:
+          - 'replace_all_patterns(attributes, "value", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")'
+          - 'replace_pattern(name, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")'
+          - 'replace_pattern(status.message, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]")'
+          - 'replace_pattern(name, "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]")'
+          - 'replace_pattern(status.message, "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]")'
+          - 'replace_all_patterns(attributes, "value", "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]")'
+          - 'replace_pattern(name, "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]")'
+          - 'replace_pattern(status.message, "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]")'
+          - 'replace_all_patterns(attributes, "value", "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]")'
+          - 'replace_pattern(name, "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]")'
+          - 'replace_pattern(status.message, "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]")'
+          - 'replace_pattern(name, "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]")'
+          - 'replace_pattern(status.message, "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(name, "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(status.message, "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(name, "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(status.message, "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]")'
+      - context: spanevent
+        statements:
+          - 'replace_all_patterns(attributes, "value", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]")'
+          - 'replace_all_patterns(attributes, "value", "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]")'
+          - 'replace_all_patterns(attributes, "value", "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]")'
+          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]")'
+    log_statements:
+      - context: log
+        statements:
+          - 'replace_all_patterns(attributes, "value", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]")'
+          - 'replace_pattern(body, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[REDACTED_EMAIL]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]")'
+          - 'replace_pattern(body, "(?i)\\b[A-Z]{5}[0-9]{4}[A-Z]\\b", "[REDACTED_PAN]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]")'
+          - 'replace_pattern(body, "\\+[0-9][0-9 ().-]{8,16}[0-9]", "[REDACTED_PHONE]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]")'
+          - 'replace_pattern(body, "\\b(?:[0-9][ -]?){12,15}[0-9]\\b", "[REDACTED_CARD]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]")'
+          - 'replace_pattern(body, "\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b", "[REDACTED_AADHAAR]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(body, "\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b", "[REDACTED_PHONE]") where IsString(body)'
+          - 'replace_all_patterns(attributes, "value", "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]")'
+          - 'replace_pattern(body, "\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b", "[REDACTED_PHONE]") where IsString(body)'
+
+  # Decides once the whole trace has arrived. Any matching policy keeps it.
+  # The thresholds are repeated in demo/demo/telemetry.py, which uses them to
+  # attach metric exemplars only to traces kept here.
+  tail_sampling:
+    decision_wait: 6s
+    num_traces: 20000
+    expected_new_traces_per_sec: 50
+    policies:
+      - name: errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: http-4xx-5xx
+        type: numeric_attribute
+        numeric_attribute: {key: http.response.status_code, min_value: 400, max_value: 599}
+      - name: slow
+        type: latency
+        latency: {threshold_ms: 1000}
+      - name: high-cost
+        type: ottl_condition
+        ottl_condition:
+          error_mode: ignore
+          span:
+            - 'attributes["llm_obs.request.cost_usd"] != nil and attributes["llm_obs.request.cost_usd"] > 0.0006'
+      - name: low-quality
+        type: string_attribute
+        string_attribute:
+          key: llm_obs.outcome
+          values: [empty_answer, no_answer, ungrounded]
+      - name: mcp-retry-loop
+        type: boolean_attribute
+        boolean_attribute: {key: llm_obs.mcp.retry_loop, value: true}
+      - name: healthy-baseline
+        type: probabilistic
+        probabilistic: {sampling_percentage: 10}
+
+connectors:
+  forward/sampling:
 
 exporters:
   otlp_http/metrics:
@@ -65,26 +165,30 @@ exporters:
 
 service:
   extensions: [health_check]
+  telemetry:
+    metrics:
+      level: detailed
   pipelines:
-    # ATTENDEE TODO:
-    # Experiment with tail-based sampling by adding your
-    # tail_sampling processor before batch.
-    traces:
+    # All spans: redact, then batch. This batcher's byte counter is "before".
+    traces/received:
       receivers: [otlp]
-      processors: [batch]
+      processors: [transform/pii, batch/received]
+      exporters: [forward/sampling]
+
+    # Kept spans only. This batcher's byte counter is "after".
+    traces/sampled:
+      receivers: [forward/sampling]
+      processors: [tail_sampling, batch/sampled]
       exporters: [otlp_http/traces]
 
     metrics:
-      receivers: [otlp, prometheus/collector]
+      receivers: [otlp, prometheus/collector, http_check]
       processors: [batch]
       exporters: [otlp_http/metrics]
 
-    # ATTENDEE TODO:
-    # Add a PII redaction processor before batch.
-    # Consider sensitive fields such as email, phone and PAN.
     logs:
       receivers: [otlp]
-      processors: [batch]
+      processors: [transform/pii, batch]
       exporters: [otlp_http/logs]
 
     profiles:

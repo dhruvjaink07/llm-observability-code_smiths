@@ -5,6 +5,7 @@ datasources:
     type: prometheus
     uid: prometheus
     url: http://127.0.0.1:9090
+    isDefault: true
     editable: true
     jsonData:
       timeInterval: 15s
@@ -22,10 +23,20 @@ datasources:
       tracesToLogsV2:
         customQuery: true
         datasourceUid: loki
-        query: '{$${__tags}} | trace_id = "$${__trace.traceId}"'
-        tags:
-          - key: service.name
-            value: service_name
+        spanStartTimeShift: "-1m"
+        spanEndTimeShift: "1m"
+        # Matches both services: MCP tool spans have no logs of their own, and
+        # the calling service's request log is the useful one.
+        query: '{service_name=~"customer-support.*"} | trace_id = "$${__trace.traceId}"'
+      tracesToMetrics:
+        datasourceUid: prometheus
+        spanStartTimeShift: "-5m"
+        spanEndTimeShift: "5m"
+        queries:
+          - name: Request rate by route
+            query: sum by (http_route) (rate(http_server_request_duration_seconds_count[$$__rate_interval]))
+          - name: p95 latency by route
+            query: histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket[$$__rate_interval])))
       serviceMap:
         datasourceUid: prometheus
       search:

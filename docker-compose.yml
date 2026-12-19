@@ -9,6 +9,10 @@ services:
     volumes:
       - ./docker/otel-lgtm/otelcol-config.yaml:/otel-lgtm/otelcol-config.yaml
       - ./dashboards/provisioning/datasources:/otel-lgtm/grafana/conf/provisioning/datasources
+      # Single files, so the image's own dashboards stay available.
+      - ./dashboards/provisioning/dashboards/llm-observability.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/llm-observability.yaml:ro
+      - ./dashboards/provisioning/alerting/llm-observability.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/llm-observability.yaml:ro
+      - ./dashboards/json:/otel-lgtm/llm-observability-dashboards:ro
 
   demo-app:
     build:
@@ -20,5 +24,8 @@ services:
     environment:
       LLM_MODE: mock
       OTLP_ENDPOINT: http://otel-lgtm:4317
+      # Mock and local models are free; price them as this model for cost panels.
+      LLM_PRICING_MODEL: ${LLM_PRICING_MODEL:-gpt-4o}
+      USD_INR_RATE: ${USD_INR_RATE:-88.0}
     depends_on:
       - otel-lgtm

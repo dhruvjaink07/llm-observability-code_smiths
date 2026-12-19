@@ -68,7 +68,9 @@ This starts the lightweight `grafana/otel-lgtm` stack and the offline `demo-app`
 uv run python demo/demo/traffic.py --requests 100 --interval 0.2
 ```
 
-Open Grafana at **http://localhost:3000** (`admin` / `admin`) or Swagger API docs at **http://localhost:8000/docs**. For a detailed walkthrough, see [docs/demo-guide.md](docs/demo-guide.md).
+Open Grafana at **http://localhost:3000** (`admin` / `admin`) or Swagger API docs at **http://localhost:8000/docs**. The dashboard is at **http://localhost:3000/d/llm-observability**.
+
+For a detailed walkthrough, see [docs/demo-guide.md](docs/demo-guide.md). For the dashboard, alerts, sampling, PII masking and fault investigation, see [docs/observability.md](docs/observability.md).
 
 ## Instrumentation
 
@@ -109,7 +111,7 @@ Teams are expected to configure `mcp-grafana` to connect to their local Grafana 
 http://localhost:3000
 ```
 
-Make sure the Grafana stack is running before configuring the MCP server. Follow the official [Grafana MCP documentation](https://github.com/grafana/mcp-grafana) for installation, authentication, and client configuration.
+Make sure the Grafana stack is running before configuring the MCP server. [.mcp.json](.mcp.json) already configures it for Claude Code, using Docker and read-only tools; other clients can copy the same block. For other setups, follow the official [Grafana MCP documentation](https://github.com/grafana/mcp-grafana) for installation, authentication, and client configuration.
 
 ## Configuration
 
@@ -133,6 +135,7 @@ llm-observability-starter/
 │   ├── llm_obs/
 │   │   ├── handler.py
 │   │   ├── pricing.py
+│   │   ├── redaction.py
 │   │   ├── tracer.py
 │   │   └── attributes.py
 │   └── tests/
@@ -141,14 +144,20 @@ llm-observability-starter/
 │   └── demo/
 │       ├── server.py
 │       ├── mcp_tools.py
+│       ├── telemetry.py
 │       └── traffic.py
 │
 ├── dashboards/
+│   ├── json/
 │   └── provisioning/
+│       ├── alerting/
+│       ├── dashboards/
+│       └── datasources/
 │
 ├── docs/
 │   ├── demo-guide.md
-│   └── instrumentation.md
+│   ├── instrumentation.md
+│   └── observability.md
 │
 ├── docker-compose.yml
 ├── .env.example

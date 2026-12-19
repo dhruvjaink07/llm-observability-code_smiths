@@ -19,6 +19,11 @@ QUESTIONS = [
     "Can you explain your refund policy?",
 ]
 
+# Customers do paste personal data into chat. These prove it is masked before it
+# reaches Tempo or Loki.
+PII_SUFFIX = " You can reach me at {email} or {phone}, my PAN is {pan}."
+PII_QUESTION_RATE = 0.1
+
 CHAOS_PROFILES = [
     "slow_rag",
     "poor_retrieval",
@@ -54,8 +59,12 @@ async def send_request(
 ) -> None:
     customer = random.choice(FAKE_CUSTOMERS)
 
+    question = random.choice(QUESTIONS)
+    if random.random() < PII_QUESTION_RATE:
+        question += PII_SUFFIX.format(**customer)
+
     payload = {
-        "question": random.choice(QUESTIONS),
+        "question": question,
         "user_id": f"user-{uuid.uuid4().hex[:8]}",
         "session_id": f"session-{uuid.uuid4().hex[:8]}",
         "email": customer["email"],

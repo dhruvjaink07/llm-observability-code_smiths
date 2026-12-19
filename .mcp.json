@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "grafana": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "--add-host", "host.docker.internal:host-gateway",
+        "-e", "GRAFANA_URL",
+        "-e", "GRAFANA_USERNAME",
+        "-e", "GRAFANA_PASSWORD",
+        "grafana/mcp-grafana:latest",
+        "-t", "stdio",
+        "--disable-write"
+      ],
+      "env": {
+        "GRAFANA_URL": "${GRAFANA_URL:-http://host.docker.internal:3000}",
+        "GRAFANA_USERNAME": "${GRAFANA_ADMIN_USER:-admin}",
+        "GRAFANA_PASSWORD": "${GRAFANA_ADMIN_PASSWORD:-admin}"
+      }
+    }
+  }
+}

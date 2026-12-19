@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import atexit
+from collections.abc import Mapping
 
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import SERVICE_NAME, Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+from llm_obs.redaction import RedactingSpanExporter
 
 
 def _shutdown_provider(provider: TracerProvider) -> None:
@@ -18,6 +21,25 @@ def _shutdown_provider(provider: TracerProvider) -> None:
         provider.force_flush()
     finally:
         provider.shutdown()
+
+
+def build_tracer_provider(
+    service_name: str,
+    otlp_endpoint: str,
+    resource_attributes: Mapping[str, str] | None = None,
+) -> TracerProvider:
+    """Create a provider that batches spans and redacts PII before export."""
+    resource = Resource.create({**(resource_attributes or {}), SERVICE_NAME: service_name})
+    provider = TracerProvider(resource=resource)
+
+    exporter = OTLPSpanExporter(endpoint=otlp_endpoint, insecure=True)
+    # A short delay keeps all spans of a trace inside the collector's
+    # tail-sampling decision window.
+    provider.add_span_processor(
+        BatchSpanProcessor(RedactingSpanExporter(exporter), schedule_delay_millis=1_000)
+    )
+    atexit.register(_shutdown_provider, provider)
+    return provider
 
 
 def configure(
@@ -29,14 +51,7 @@ def configure(
     Call once at application startup before creating any callback handlers.
     Export is async/batched — the instrumented app's request path is never blocked.
     """
-    resource = Resource.create({SERVICE_NAME: service_name})
-    provider = TracerProvider(resource=resource)
-
-    exporter = OTLPSpanExporter(endpoint=otlp_endpoint, insecure=True)
-    provider.add_span_processor(BatchSpanProcessor(exporter))
-
-    trace.set_tracer_provider(provider)
-    atexit.register(_shutdown_provider, provider)
+    trace.set_tracer_provider(build_tracer_provider(service_name, otlp_endpoint))
 
     return trace.get_tracer(
         "llm_obs",
