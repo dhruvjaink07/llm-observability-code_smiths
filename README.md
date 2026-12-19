@@ -1,20 +1,5 @@
 # LLM Observability Starter Kit
 
-
-## What is implemented
-
-- **OpenTelemetry instrumentation** (`sdk/llm_obs/` + `demo/demo/telemetry.py`): distributed traces, bounded-cardinality RED/TTFT/token/cost/retrieval/answer-quality/MCP metrics, trace-correlated structured logs, exemplars linking metric points to kept traces.
-- **Quality judging**: per-request outcome (`ok`, `empty_answer`, `no_answer`, `ungrounded`, `rate_limited`, `client_error`, `error`), groundedness and answer relevance; silent HTTP 200 failures are classified instead of hidden.
-- **PII protection**: two redaction layers (SDK before export + OpenTelemetry Collector), salted user/session pseudonyms, `llm_obs.pii.redacted` span counts and `pii_redacted` logs; raw-PII log check panel.
-- **Tail sampling** (`docker/otel-lgtm/otelcol-config.yaml`): keeps errors/4xx/5xx, slow requests (>1 s), high-cost requests (>$0.0006), bad outcomes and MCP retry loops; 10% of the rest; telemetry pipeline savings/health panels.
-- **Grafana dashboard** (`dashboards/json/llm-observability.json`, 60 panels): overview, RED metrics, LLM TTFT/tokens/cost by prompt version, answer quality/prompt drift, retrieval (RAG), MCP tools, Loki logs, Tempo traces, telemetry pipeline.
-- **Unified Alerting** (`dashboards/provisioning/alerting/llm-observability.yaml`, 14 rules): includes `Empty answers (HTTP 200)` and both `Prompt v2` regression rules, with noise-guard minimum counts/durations; each rule links to its panel, traces and logs.
-- **Slack routing** (`dashboards/provisioning/alerting/slack.yaml`): the six known issues route to DevOps (`slow_rag`, `mcp_retry_loop`, `rate_limit`) or SDE (`poor_retrieval`, `silent_bad`, `v2_regression`), with impact/metrics/root cause/next step/panel/trace/log links; webhook/IDs live in `.env`.
-- **Fault injection** (`demo/demo/fault.py`): `slow_rag`, `poor_retrieval`, `mcp_retry_loop`, `rate_limit`, `silent_bad`, `v2_regression`; run one, `all` (rotating), `tour`, `healthy` or `off`.
-- **Traffic generator** (`demo/demo/traffic.py`): synthetic customer-support requests with a 10% PII suffix rate and random chaos profiles.
-- **Evidence bundles** (`exports/`): exported Prometheus metrics, Tempo traces, Loki logs, alert history/state, dashboard/alert config and Grafana screenshots for every issue below.
-- **Tests**: SDK handler/pricing/redaction/tracer tests, demo server/telemetry/dashboard/fault tests (`uv run pytest`).
-
 ## Issues monitored — screenshots (2 per issue)
 
 Each issue has exactly two evidence screenshots below; full exports and metadata are under `exports/` (see `EVIDENCE.md` in each run folder) and the PR #2 evidence bundle.
@@ -74,6 +59,22 @@ Each issue has exactly two evidence screenshots below; full exports and metadata
 ![pii evidence 1](exports/run-2026-12-19-1001/screenshots/panel-42-pii-masked-in-prompts.png)
 
 ![pii evidence 2](exports/run-2026-12-19-1001/screenshots/trace-pii-redacted-8d0e8a6b-retrieval-attrs.png)
+
+
+
+## What is implemented
+
+- **OpenTelemetry instrumentation** (`sdk/llm_obs/` + `demo/demo/telemetry.py`): distributed traces, bounded-cardinality RED/TTFT/token/cost/retrieval/answer-quality/MCP metrics, trace-correlated structured logs, exemplars linking metric points to kept traces.
+- **Quality judging**: per-request outcome (`ok`, `empty_answer`, `no_answer`, `ungrounded`, `rate_limited`, `client_error`, `error`), groundedness and answer relevance; silent HTTP 200 failures are classified instead of hidden.
+- **PII protection**: two redaction layers (SDK before export + OpenTelemetry Collector), salted user/session pseudonyms, `llm_obs.pii.redacted` span counts and `pii_redacted` logs; raw-PII log check panel.
+- **Tail sampling** (`docker/otel-lgtm/otelcol-config.yaml`): keeps errors/4xx/5xx, slow requests (>1 s), high-cost requests (>$0.0006), bad outcomes and MCP retry loops; 10% of the rest; telemetry pipeline savings/health panels.
+- **Grafana dashboard** (`dashboards/json/llm-observability.json`, 60 panels): overview, RED metrics, LLM TTFT/tokens/cost by prompt version, answer quality/prompt drift, retrieval (RAG), MCP tools, Loki logs, Tempo traces, telemetry pipeline.
+- **Unified Alerting** (`dashboards/provisioning/alerting/llm-observability.yaml`, 14 rules): includes `Empty answers (HTTP 200)` and both `Prompt v2` regression rules, with noise-guard minimum counts/durations; each rule links to its panel, traces and logs.
+- **Slack routing** (`dashboards/provisioning/alerting/slack.yaml`): the six known issues route to DevOps (`slow_rag`, `mcp_retry_loop`, `rate_limit`) or SDE (`poor_retrieval`, `silent_bad`, `v2_regression`), with impact/metrics/root cause/next step/panel/trace/log links; webhook/IDs live in `.env`.
+- **Fault injection** (`demo/demo/fault.py`): `slow_rag`, `poor_retrieval`, `mcp_retry_loop`, `rate_limit`, `silent_bad`, `v2_regression`; run one, `all` (rotating), `tour`, `healthy` or `off`.
+- **Traffic generator** (`demo/demo/traffic.py`): synthetic customer-support requests with a 10% PII suffix rate and random chaos profiles.
+- **Evidence bundles** (`exports/`): exported Prometheus metrics, Tempo traces, Loki logs, alert history/state, dashboard/alert config and Grafana screenshots for every issue below.
+- **Tests**: SDK handler/pricing/redaction/tracer tests, demo server/telemetry/dashboard/fault tests (`uv run pytest`).
 
 ## Instrumentation
 
