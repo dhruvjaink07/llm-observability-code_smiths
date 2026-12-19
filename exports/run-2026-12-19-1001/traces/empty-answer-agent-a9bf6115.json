@@ -1,0 +1,510 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "139c6239-1e8a-4b04-a68a-87f804ea4e08"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-demo"
+          },
+          "spans": [
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "2cM2hQ+uFIY=",
+              "name": "POST /agent",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797674551451267478",
+              "endTimeUnixNano": "1797674551590627603",
+              "attributes": [
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "empty_answer"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.request.cost_usd",
+                  "value": {
+                    "doubleValue": 0.0002925
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.calls",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.retry_loop",
+                  "value": {
+                    "boolValue": false
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/agent"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "/jsg5Xu7Wbw=",
+              "parentSpanId": "2cM2hQ+uFIY=",
+              "name": "invoke_agent customer_support",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551451435873",
+              "endTimeUnixNano": "1797674551589867653",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "enduser.pseudo.id",
+                  "value": {
+                    "stringValue": "49a7149398650c8a"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "ca34d90d63a67d39"
+                  }
+                },
+                {
+                  "key": "llm_obs.pii.redacted",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "llm_obs.outcome",
+                  "value": {
+                    "stringValue": "empty_answer"
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.groundedness",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.relevance",
+                  "value": {
+                    "doubleValue": 0
+                  }
+                },
+                {
+                  "key": "llm_obs.answer.characters",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/agent"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "PN7h5q4WBhI=",
+              "parentSpanId": "/jsg5Xu7Wbw=",
+              "name": "retrieval knowledge_base",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551451459962",
+              "endTimeUnixNano": "1797674551452333644",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "retrieval"
+                  }
+                },
+                {
+                  "key": "gen_ai.data_source.id",
+                  "value": {
+                    "stringValue": "support-knowledge-base"
+                  }
+                },
+                {
+                  "key": "gen_ai.retrieval.query.text",
+                  "value": {
+                    "stringValue": "Can you explain your refund policy?"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_count",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.document_ids",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "refund-policy"
+                        },
+                        {
+                          "stringValue": "ticket-escalation"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.top_score",
+                  "value": {
+                    "doubleValue": 0.3303
+                  }
+                },
+                {
+                  "key": "llm_obs.retrieval.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "EiGuR2HIWWU=",
+              "parentSpanId": "/jsg5Xu7Wbw=",
+              "name": "construct_prompt",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797674551452369340",
+              "endTimeUnixNano": "1797674551452389256",
+              "attributes": [
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.characters",
+                  "value": {
+                    "intValue": "604"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt.words",
+                  "value": {
+                    "intValue": "91"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "ua+3RKtECsk=",
+              "parentSpanId": "/jsg5Xu7Wbw=",
+              "name": "chat mock",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797674551452408499",
+              "endTimeUnixNano": "1797674551573345698",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "prompt.version",
+                  "value": {
+                    "stringValue": "v1"
+                  }
+                },
+                {
+                  "key": "llm_obs.prompt",
+                  "value": {
+                    "stringValue": "You are a helpful customer support assistant. Answer briefly using only the supplied context. If the context does not contain the answer, say so.\n\nContext:\nRefund Policy: Customers can request a refund within 30 days of purchase. Refund requests must include the order ID. Approved refunds are returned to the original payment method within 5-7 business days.\nTicket Escalation: Customers can request escalation when an issue remains unresolved after the initial support response. Critical account access and payment issues should be marked urgent.\n\nCustomer question: Can you explain your refund policy?"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_usd",
+                  "value": {
+                    "doubleValue": 0.0002925
+                  }
+                },
+                {
+                  "key": "llm_obs.cost_inr",
+                  "value": {
+                    "doubleValue": 0.02574
+                  }
+                },
+                {
+                  "key": "llm_obs.pricing.model",
+                  "value": {
+                    "stringValue": "gpt-4o"
+                  }
+                },
+                {
+                  "key": "llm_obs.ttft_ms",
+                  "value": {
+                    "doubleValue": 120
+                  }
+                },
+                {
+                  "key": "llm_obs.completion",
+                  "value": {
+                    "stringValue": "Refund requests can be submitted within 30 days of purchase. Approved refunds are returned within 5-7 business days."
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "C9EXFfjpHl4=",
+              "parentSpanId": "/jsg5Xu7Wbw=",
+              "name": "execute_tool lookup_policy",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1797674551573524846",
+              "endTimeUnixNano": "1797674551589797697",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_policy"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "mcp.method.name",
+                  "value": {
+                    "stringValue": "tools/call"
+                  }
+                },
+                {
+                  "key": "llm_obs.mcp.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "customer-support-mcp"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "local"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "139c6239-1e8a-4b04-a68a-87f804ea4e08"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.0.0"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "customer-support-mcp"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "customer-support-mcp"
+          },
+          "spans": [
+            {
+              "traceId": "qb9hFQabk5dvUq271HEAUQ==",
+              "spanId": "bTJzkepkChc=",
+              "parentSpanId": "C9EXFfjpHl4=",
+              "name": "POST /mcp/tools/lookup_policy",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797674551588716798",
+              "endTimeUnixNano": "1797674551589241107",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/mcp/tools/lookup_policy"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

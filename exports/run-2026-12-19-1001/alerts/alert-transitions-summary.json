@@ -1,0 +1,521 @@
+[
+  {
+    "time_ms": 1797674560000,
+    "time_utc": "2026-12-19T10:02:40Z",
+    "alert": "Prompt v2 quality regression",
+    "newState": "Pending",
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=0.866667, B=1.000000, C=0.395000, D=0.147500",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674560000,
+    "time_utc": "2026-12-19T10:02:40Z",
+    "alert": "Prompt v2 cost regression",
+    "newState": "Pending",
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=3.154206, B=1.000000, C=0.832500, D=73.260000, E=166.000000, F=59.333199",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674560000,
+    "time_utc": "2026-12-19T10:02:40Z",
+    "alert": "Runaway MCP retry loop",
+    "newState": "Pending",
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=2.065649, B=1.000000, C=1.079829, D=0.044662",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Slow RAG retrieval",
+    "newState": "Pending",
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=2.225747, B=1.000000, C=2.202994, D=0.332691",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Good-answer SLO is burning fast",
+    "newState": "Pending",
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=7.488584, B=1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Silent failures (HTTP 200 with a bad answer)",
+    "newState": "Pending",
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=0.321782, B=1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Pending",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=2.195338, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Pending",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=2.245637, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Pending",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=2.166172, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674570000,
+    "time_utc": "2026-12-19T10:02:50Z",
+    "alert": "Empty answers (HTTP 200)",
+    "newState": "Pending",
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=0.110390, B=1.000000, C=17.493164, D=0.896040, E=0.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674580000,
+    "time_utc": "2026-12-19T10:03:00Z",
+    "alert": "HTTP 429 burst",
+    "newState": "Pending",
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=0.103571, B=1.000000, C=29.314759, D=2.358659",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674610000,
+    "time_utc": "2026-12-19T10:03:30Z",
+    "alert": "Poor retrieval quality",
+    "newState": "Pending",
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=0.214464, B=1.000000, C=0.202941, D=103.942862",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674620000,
+    "time_utc": "2026-12-19T10:03:40Z",
+    "alert": "Prompt v2 quality regression",
+    "newState": "Alerting",
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=0.590047, B=1.000000, C=0.395000, D=0.147500",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674620000,
+    "time_utc": "2026-12-19T10:03:40Z",
+    "alert": "Prompt v2 cost regression",
+    "newState": "Alerting",
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=3.799292, B=1.000000, C=0.855921, D=75.321053, E=182.111111, F=53.507281",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674620000,
+    "time_utc": "2026-12-19T10:03:40Z",
+    "alert": "Runaway MCP retry loop",
+    "newState": "Alerting",
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=19.608289, B=1.000000, C=1.248281, D=0.033956",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Slow RAG retrieval",
+    "newState": "Alerting",
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=2.324408, B=1.000000, C=2.309084, D=0.366894",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Good-answer SLO is burning fast",
+    "newState": "Alerting",
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=12.462687, B=1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Silent failures (HTTP 200 with a bad answer)",
+    "newState": "Alerting",
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=0.568376, B=1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Alerting",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=2.303182, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Alerting",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=2.316970, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Alerting",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=2.275909, B=1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674630000,
+    "time_utc": "2026-12-19T10:03:50Z",
+    "alert": "Empty answers (HTTP 200)",
+    "newState": "Alerting",
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=0.251852, B=1.000000, C=70.580787, D=0.749565, E=0.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674640000,
+    "time_utc": "2026-12-19T10:04:00Z",
+    "alert": "HTTP 429 burst",
+    "newState": "Alerting",
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=0.129848, B=1.000000, C=79.065788, D=4.608023",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674670000,
+    "time_utc": "2026-12-19T10:04:30Z",
+    "alert": "Poor retrieval quality",
+    "newState": "Alerting",
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=0.259760, B=1.000000, C=0.177558, D=209.159740",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Prompt v2 quality regression",
+    "newState": "Normal (NoData)",
+    "text": "Prompt v2 quality regression {alertname=Prompt v2 quality regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=critical, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Prompt v2 quality regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:critical",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Prompt v2 cost regression",
+    "newState": "Normal (NoData)",
+    "text": "Prompt v2 cost regression {alertname=Prompt v2 cost regression, app=customer-support, grafana_folder=LLM Observability, issue=Issue 6: Prompt v2 regression, severity=warning, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000, E=-1.000000, F=-1.000000",
+    "tags": [
+      "alertname:Prompt v2 cost regression",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 6_ Prompt v2 regression",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Slow RAG retrieval",
+    "newState": "Normal (NoData)",
+    "text": "Slow RAG retrieval {alertname=Slow RAG retrieval, app=customer-support, grafana_folder=LLM Observability, issue=Issue 1: Slow RAG retrieval, severity=warning, team=devops} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Slow RAG retrieval",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 1_ Slow RAG retrieval",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Good-answer SLO is burning fast",
+    "newState": "Normal (NoData)",
+    "text": "Good-answer SLO is burning fast {alertname=Good-answer SLO is burning fast, app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Good-answer SLO is burning fast",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Silent failures (HTTP 200 with a bad answer)",
+    "newState": "Normal (NoData)",
+    "text": "Silent failures (HTTP 200 with a bad answer) {alertname=Silent failures (HTTP 200 with a bad answer), app=customer-support, grafana_folder=LLM Observability, severity=critical} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Silent failures (HTTP 200 with a bad answer)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "severity:critical"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "HTTP 429 burst",
+    "newState": "Normal (NoData)",
+    "text": "HTTP 429 burst {alertname=HTTP 429 burst, app=customer-support, grafana_folder=LLM Observability, issue=Issue 4: HTTP 429 rate limiting, severity=warning, team=devops} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:HTTP 429 burst",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 4_ HTTP 429 rate limiting",
+      "severity:warning",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Poor retrieval quality",
+    "newState": "Normal (NoData)",
+    "text": "Poor retrieval quality {alertname=Poor retrieval quality, app=customer-support, grafana_folder=LLM Observability, issue=Issue 2: Irrelevant context, severity=warning, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000",
+    "tags": [
+      "alertname:Poor retrieval quality",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 2_ Irrelevant context",
+      "severity:warning",
+      "team:sde"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Runaway MCP retry loop",
+    "newState": "Normal",
+    "text": "Runaway MCP retry loop {alertname=Runaway MCP retry loop, app=customer-support, grafana_folder=LLM Observability, issue=Issue 3: MCP retry loop, severity=critical, team=devops} - A=0.000000, B=0.000000, C=0.000000, D=NaN",
+    "tags": [
+      "alertname:Runaway MCP retry loop",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 3_ MCP retry loop",
+      "severity:critical",
+      "team:devops"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Normal (NoData)",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/ask, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/ask",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Normal (NoData)",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/agent, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/agent",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Slow requests (p95)",
+    "newState": "Normal (NoData)",
+    "text": "Slow requests (p95) {alertname=Slow requests (p95), app=customer-support, grafana_folder=LLM Observability, http_route=/rag, severity=warning} - A=-1.000000, B=-1.000000",
+    "tags": [
+      "alertname:Slow requests (p95)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "http_route:/rag",
+      "severity:warning"
+    ]
+  },
+  {
+    "time_ms": 1797674970000,
+    "time_utc": "2026-12-19T10:09:30Z",
+    "alert": "Empty answers (HTTP 200)",
+    "newState": "Normal (NoData)",
+    "text": "Empty answers (HTTP 200) {alertname=Empty answers (HTTP 200), app=customer-support, grafana_folder=LLM Observability, issue=Issue 5: Empty answers, severity=critical, team=sde} - A=-1.000000, B=-1.000000, C=-1.000000, D=-1.000000, E=-1.000000",
+    "tags": [
+      "alertname:Empty answers (HTTP 200)",
+      "app:customer-support",
+      "grafana_folder:LLM Observability",
+      "issue:Issue 5_ Empty answers",
+      "severity:critical",
+      "team:sde"
+    ]
+  }
+]
