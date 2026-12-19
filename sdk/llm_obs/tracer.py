@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import atexit
+import threading
 from collections.abc import Mapping
 
 from opentelemetry import trace
@@ -13,6 +14,9 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 from llm_obs.redaction import RedactingSpanExporter
+
+_configure_lock = threading.Lock()
+_configured = False
 
 
 def _shutdown_provider(provider: TracerProvider) -> None:
@@ -48,10 +52,19 @@ def configure(
 ) -> trace.Tracer:
     """Set up a TracerProvider with a batching OTLP exporter and return a Tracer.
 
-    Call once at application startup before creating any callback handlers.
+    Idempotent: repeated calls return a tracer without creating extra providers
+    or registering duplicate atexit shutdown handlers.
     Export is async/batched — the instrumented app's request path is never blocked.
     """
-    trace.set_tracer_provider(build_tracer_provider(service_name, otlp_endpoint))
+    global _configured
+    with _configure_lock:
+        if not _configured:
+            current = trace.get_tracer_provider()
+            if not isinstance(current, TracerProvider):
+                trace.set_tracer_provider(
+                    build_tracer_provider(service_name, otlp_endpoint)
+                )
+            _configured = True
 
     return trace.get_tracer(
         "llm_obs",

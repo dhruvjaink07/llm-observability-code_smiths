@@ -30,10 +30,16 @@ def test_pii_is_replaced(raw: str, kind: str) -> None:
         "Pro costs $49 per month and includes 5 users.",
         "0af7651916cd43dd8448eb211c80319c",
         "TKT-9F3A21BC",
+        "1734600000000",
     ],
 )
 def test_ordinary_text_is_unchanged(text: str) -> None:
     assert redact_text(text) == text
+
+
+def test_invalid_luhn_card_is_not_flagged_as_card() -> None:
+    _, counts = redact_with_counts("order 4111 1111 1111 1112")
+    assert "card" not in counts
 
 
 def test_counts_and_nested_values() -> None:

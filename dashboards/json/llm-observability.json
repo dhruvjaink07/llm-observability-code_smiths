@@ -1,6 +1,6 @@
 {
   "uid": "llm-observability",
-  "title": "LLM Observability – Customer Support Assistant",
+  "title": "LLM Observability \u2013 Customer Support Assistant",
   "description": "Metrics, logs and traces for the customer-support assistant: RED, LLM latency, tokens and cost, answer quality, retrieval, MCP tools and the telemetry pipeline.",
   "tags": [
     "llm-observability",
@@ -144,7 +144,7 @@
   "panels": [
     {
       "type": "row",
-      "title": "Overview – is the assistant healthy right now?",
+      "title": "Overview \u2013 is the assistant healthy right now?",
       "collapsed": false,
       "panels": [],
       "id": 1,
@@ -193,7 +193,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 2
         },
         "overrides": []
@@ -267,7 +267,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -341,7 +341,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -415,7 +415,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 2
         },
         "overrides": []
@@ -489,7 +489,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 2
         },
         "overrides": []
@@ -555,7 +555,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 2
         },
         "overrides": []
@@ -621,7 +621,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -665,7 +665,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome=\"ok\"}[1h]))) / ((sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\"}[1h]))) > 0)",
+          "expr": "(sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome=\"ok\"}[1h]))) / ((sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome!=\"client_error\"}[1h]))) > 0)",
           "legendFormat": "SLI (1h)",
           "instant": false,
           "range": true
@@ -695,7 +695,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -961,7 +961,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(1 - (sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", outcome=~\"ok\"}[5m]))) / ((sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\"}[5m]))) > 0)) / 0.05",
+          "expr": "(1 - (sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome=~\"ok\"}[5m]))) / ((sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome!=\"client_error\"}[5m]))) > 0)) / 0.05",
           "legendFormat": "5m window",
           "instant": false,
           "range": true
@@ -973,7 +973,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(1 - (sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", outcome=~\"ok\"}[30m]))) / ((sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\"}[30m]))) > 0)) / 0.05",
+          "expr": "(1 - (sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome=~\"ok\"}[30m]))) / ((sum(rate(llm_obs_requests_total{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\", outcome!=\"client_error\"}[30m]))) > 0)) / 0.05",
           "legendFormat": "30m window",
           "instant": false,
           "range": true
@@ -1081,7 +1081,7 @@
     },
     {
       "type": "row",
-      "title": "RED metrics – rate, errors, duration (click an exemplar dot to open its trace)",
+      "title": "RED metrics \u2013 rate, errors, duration (click an exemplar dot to open its trace)",
       "collapsed": false,
       "panels": [],
       "id": 13,
@@ -1554,7 +1554,7 @@
     },
     {
       "type": "row",
-      "title": "LLM – latency, tokens and cost by prompt version",
+      "title": "LLM \u2013 latency, tokens and cost by prompt version",
       "collapsed": false,
       "panels": [],
       "id": 17,
@@ -1715,7 +1715,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.5, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\"}[$__rate_interval])))",
           "legendFormat": "p50",
           "instant": false,
           "range": true
@@ -1727,7 +1727,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\"}[$__rate_interval])))",
           "legendFormat": "p95",
           "instant": false,
           "range": true
@@ -1739,7 +1739,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(gen_ai_client_operation_duration_seconds_bucket{service_name=\"customer-support-demo\", http_route=~\"$route\", prompt_version=~\"$prompt_version\"}[$__rate_interval])))",
           "legendFormat": "p99",
           "instant": false,
           "range": true
@@ -2527,7 +2527,7 @@
               "type": "auto"
             }
           },
-          "noValue": "–"
+          "noValue": "\u2013"
         },
         "overrides": [
           {
@@ -3117,7 +3117,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) / (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) > 0)) / (sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) / (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) > 0))",
+          "expr": "(sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) / (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v2\"}[5m])) > 0)) / ((sum(increase(llm_obs_cost_usd_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) / (sum(increase(llm_obs_requests_total{service_name=\"customer-support-demo\", prompt_version=\"v1\"}[1h])) > 0)) > 0)",
           "legendFormat": "v2 / v1",
           "instant": false,
           "range": true
@@ -4172,7 +4172,7 @@
     },
     {
       "type": "row",
-      "title": "Logs (Loki) – expand a line and use its trace_id link to open the trace",
+      "title": "Logs (Loki) \u2013 expand a line and use its trace_id link to open the trace",
       "collapsed": false,
       "panels": [],
       "id": 39,
@@ -4331,7 +4331,7 @@
             "uid": "loki"
           },
           "editorMode": "code",
-          "expr": "sum by (event) (count_over_time({service_name=\"customer-support-demo\"} | event=~\"mcp_retry_loop|mcp_tool_failed|retrieval_degraded\" [$__auto]))",
+          "expr": "sum by (event) (count_over_time({service_name=\"customer-support-demo\"} | event=~\"mcp_retry_loop|mcp_tool_failed|mcp_tool_not_found|retrieval_degraded\" [$__auto]))",
           "legendFormat": "{{event}}",
           "queryType": "range"
         }
@@ -4697,7 +4697,7 @@
     },
     {
       "type": "row",
-      "title": "Traces (Tempo) – click a trace ID to open the waterfall",
+      "title": "Traces (Tempo) \u2013 click a trace ID to open the waterfall",
       "collapsed": false,
       "panels": [],
       "id": 45,
@@ -5076,7 +5076,7 @@
     },
     {
       "type": "row",
-      "title": "Telemetry pipeline – sampling savings and health",
+      "title": "Telemetry pipeline \u2013 sampling savings and health",
       "collapsed": false,
       "panels": [],
       "id": 50,
@@ -5125,7 +5125,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -5191,7 +5191,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 1
         },
         "overrides": []
@@ -5599,7 +5599,7 @@
               }
             }
           ],
-          "noValue": "–"
+          "noValue": "\u2013"
         },
         "overrides": []
       },
@@ -5642,7 +5642,7 @@
             "uid": "loki"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({service_name=~\"customer-support.*\"} | line_format \"{{__line__}} {{.question}}\" |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|\\b[A-Z]{5}[0-9]{4}[A-Z]\\b|\\+[0-9][0-9 ().-]{8,16}[0-9]` [$__range])) or vector(0)",
+          "expr": "sum(count_over_time({service_name=~\"customer-support.*\"} | line_format \"{{__line__}} {{.question}} {{.document_ids}} {{.tool}} {{.route}} {{.event}} {{.outcome}}\" |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|\\b[A-Za-z]{5}[0-9]{4}[A-Za-z]\\b|\\+[0-9][0-9 ().-]{8,16}[0-9]|\\b(?:4[0-9]{3}(?:[ -]?[0-9]{4}){3}|5[1-5][0-9]{2}(?:[ -]?[0-9]{4}){3}|2[2-7][0-9]{2}(?:[ -]?[0-9]{4}){3}|3[47][0-9]{2}[ -]?[0-9]{6}[ -]?[0-9]{5}|6(?:011|5[0-9]{2})(?:[ -]?[0-9]{4}){3}|4[0-9]{12})\\b|\\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\\b|\\b[6-9][0-9]{4}[ -]?[0-9]{5}\\b|\\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\\b` [$__range])) or vector(0)",
           "legendFormat": "Raw PII in logs",
           "queryType": "instant"
         }
@@ -5667,7 +5667,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 0
         },
         "overrides": []
@@ -5741,7 +5741,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 0
         },
         "overrides": []
@@ -5811,7 +5811,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 0
         },
         "overrides": []
@@ -5877,7 +5877,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 0
         },
         "overrides": []
@@ -5943,7 +5943,7 @@
             "mode": "thresholds"
           },
           "mappings": [],
-          "noValue": "–",
+          "noValue": "\u2013",
           "decimals": 0
         },
         "overrides": []

@@ -204,9 +204,9 @@ groups:
       model:
         refId: A
         expr: (((1 - sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="ok"}[5m]))
-          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))) / 0.05) and on() (((1
-          - sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="ok"}[30m])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[30m])))
-          / 0.05) > 6)) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo"}[5m]))
+          / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome!="client_error"}[5m])) > 0)) / 0.05) and on() (((1
+          - sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome="ok"}[30m])) / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome!="client_error"}[30m])) > 0))
+          / 0.05) > 6)) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome!="client_error"}[5m]))
           >= 10)
         instant: true
         range: false
@@ -613,6 +613,56 @@ groups:
       panel: http://localhost:3000/d/llm-observability?viewPanel=32&from=now-15m&to=now
       traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20name%3D%5C%22retrieval%20knowledge_base%5C%22%20%26%26%20span.llm_obs.retrieval.result%20%21%3D%20%5C%22ok%5C%22%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
       logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22retrieval_degraded%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+  - uid: cs-low-relevance
+    title: Low answer relevance (off-topic responses)
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus
+      model:
+        refId: A
+        expr: (sum by (http_route) (rate(llm_obs_answer_relevance_sum{service_name="customer-support-demo"}[5m]))
+          / (sum by (http_route) (rate(llm_obs_answer_relevance_count{service_name="customer-support-demo"}[5m]))
+          > 0)) and on(http_route) (sum by (http_route) (increase(llm_obs_answer_relevance_count{service_name="customer-support-demo"}[5m]))
+          >= 5)
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        datasource:
+          type: __expr__
+          uid: __expr__
+        conditions:
+        - evaluator:
+            type: lt
+            params:
+            - 0.3
+    noDataState: OK
+    execErrState: Error
+    for: 1m
+    keep_firing_for: 1m
+    dashboardUid: llm-observability
+    panelId: 28
+    labels:
+      app: customer-support
+      severity: warning
+    annotations:
+      summary: Average answer relevance on {{ $labels.http_route }} dropped to {{ $values.A.Value | printf "%.2f" }}.
+      description: Answers may be grounded in a retrieved document yet still fail to address the customer question. Check retrieval matching and answer selection.
+      traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20resource.service.name%3D%5C%22customer-support-demo%5C%22%20%26%26%20kind%3Dserver%20%26%26%20span.llm_obs.answer.relevance%20%3C%200.3%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
+      logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C%20event%3D%5C%22request_completed%5C%22%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
   - uid: cs-mcp-loop
     title: Runaway MCP retry loop
     condition: B
@@ -711,10 +761,11 @@ groups:
       model:
         refId: A
         expr: ((sum(increase(llm_obs_cost_usd_total{service_name="customer-support-demo", prompt_version="v2"}[5m]))
-          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v2"}[5m])))
-          / (sum(increase(llm_obs_cost_usd_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))
-          / sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))))
+          / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v2"}[5m])) > 0))
+          / ((sum(increase(llm_obs_cost_usd_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))
+          / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v1"}[1h])) > 0)) > 0))
           and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v2"}[5m]))
+          >= 5) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", prompt_version="v1"}[1h]))
           >= 5)
         instant: true
         range: false
@@ -820,11 +871,12 @@ groups:
       model:
         refId: A
         expr: (sum(increase(llm_obs_requests_total{service_name="customer-support-demo", outcome=~"empty_answer|no_answer|ungrounded",
-          prompt_version="v2"}[5m])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
-          prompt_version="v2"}[5m])) - sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
-          outcome=~"empty_answer|no_answer|ungrounded", prompt_version="v1"}[1h])) / sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
-          prompt_version="v1"}[1h]))) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
-          prompt_version="v2"}[5m])) >= 5)
+          prompt_version="v2"}[5m])) / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v2"}[5m])) > 0) - sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          outcome=~"empty_answer|no_answer|ungrounded", prompt_version="v1"}[1h])) / (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v1"}[1h])) > 0)) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v2"}[5m])) >= 5) and on() (sum(increase(llm_obs_requests_total{service_name="customer-support-demo",
+          prompt_version="v1"}[1h])) >= 5)
         instant: true
         range: false
         intervalMs: 1000
@@ -908,8 +960,8 @@ groups:
       datasourceUid: loki
       model:
         refId: A
-        expr: sum(count_over_time({service_name=~"customer-support.*"} | line_format "{{__line__}} {{.question}}"
-          |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b[A-Z]{5}[0-9]{4}[A-Z]\b|\+[0-9][0-9 ().-]{8,16}[0-9]`
+        expr: sum(count_over_time({service_name=~"customer-support.*"} | line_format "{{__line__}} {{.question}} {{.document_ids}} {{.tool}} {{.route}} {{.event}} {{.outcome}}"
+          |~ `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b[A-Za-z]{5}[0-9]{4}[A-Za-z]\b|\+[0-9][0-9 ().-]{8,16}[0-9]|\b(?:4[0-9]{3}(?:[ -]?[0-9]{4}){3}|5[1-5][0-9]{2}(?:[ -]?[0-9]{4}){3}|2[2-7][0-9]{2}(?:[ -]?[0-9]{4}){3}|3[47][0-9]{2}[ -]?[0-9]{6}[ -]?[0-9]{5}|6(?:011|5[0-9]{2})(?:[ -]?[0-9]{4}){3}|4[0-9]{12})\b|\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\b|\b[6-9][0-9]{4}[ -]?[0-9]{5}\b|\b[0-9]{3}[-. ][0-9]{3}[-. ][0-9]{4}\b`
           [5m])) or vector(0)
         instant: true
         range: false
@@ -943,7 +995,7 @@ groups:
       app: customer-support
       severity: critical
     annotations:
-      summary: '{{ $values.A.Value | printf "%.0f" }} log lines contain an unmasked email, phone number or PAN.'
+      summary: '{{ $values.A.Value | printf "%.0f" }} log lines contain an unmasked email, phone number, PAN, Aadhaar or card number.'
       description: Both redaction layers missed a format. Add it to sdk/llm_obs/redaction.py and otelcol-config.yaml.
       traces: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%20span.llm_obs.pii.redacted%20%3E%200%20%7D%22%2C%22limit%22%3A20%2C%22tableType%22%3A%22traces%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D
       logs: http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22customer-support-demo%5C%22%7D%20%7C~%20%60%5BA-Za-z0-9._%25%2B-%5D%2B%40%5BA-Za-z0-9.-%5D%2B%5C%5C.%5BA-Za-z%5D%7B2%2C%7D%7C%5C%5Cb%5BA-Z%5D%7B5%7D%5B0-9%5D%7B4%7D%5BA-Z%5D%5C%5Cb%7C%5C%5C%2B%5B0-9%5D%5B0-9%20%28%29.-%5D%7B8%2C16%7D%5B0-9%5D%60%22%2C%22queryType%22%3A%22range%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D

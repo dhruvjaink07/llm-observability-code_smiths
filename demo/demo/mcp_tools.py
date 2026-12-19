@@ -79,6 +79,13 @@ class TicketRequest(BaseModel):
     priority: str = "normal"
 
 
+POLICY_SYNONYMS = {
+    "refund": ("refund", "money back", "return"),
+    "billing": ("billing", "charge", "charged", "charges", "payment", "invoice"),
+    "escalation": ("escalation", "escalate", "escalating", "ticket", "urgent"),
+}
+
+
 @router.post("/lookup_policy")
 async def lookup_policy(request: PolicyRequest) -> dict[str, Any]:
     """Look up a Customer Support policy."""
@@ -86,6 +93,8 @@ async def lookup_policy(request: PolicyRequest) -> dict[str, Any]:
 
     for key, policy in POLICIES.items():
         if key in topic or topic in key:
+            return {"found": True, **policy}
+        if any(term in topic for term in POLICY_SYNONYMS.get(key, ())):
             return {"found": True, **policy}
 
     return {

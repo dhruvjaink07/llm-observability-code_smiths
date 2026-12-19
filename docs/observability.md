@@ -188,7 +188,4 @@ The app holds one fault at a time, so `all` rotates through them every few secon
 
 ## Known issues in the demo app
 
-The dashboard shows these with no fault injected. They are left as they are.
-
-- **Off-topic answers.** "What is included in the Pro pricing plan?" is answered with the refund policy. The answer is grounded in a retrieved document, so its outcome is `ok`, but **Answer relevance by route** stays low.
-- **Contact details change retrieval.** When a customer adds an email or phone number to a question, the search returns different documents, and some answers become `ungrounded`.
+Both baseline issues found in the original demo app (**off-topic answers** and **PII-skewed retrieval**) have been fixed. See [metrics-audit-and-bugs.md](metrics-audit-and-bugs.md) for the full resolution summary.
