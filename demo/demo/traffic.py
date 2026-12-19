@@ -73,15 +73,12 @@ async def send_request(
         "prompt_version": "v2" if chaos_profile == "v2_regression" else "v1",
     }
 
-    try:
-        if chaos_profile:
-            # TODO(attendee): Instrument chaos-profile traffic separately.
-            await client.post(
-                "/admin/chaos",
-                json={"profile": chaos_profile},
-            )
+    headers: dict[str, str] = {}
+    if chaos_profile:
+        headers["X-Chaos-Profile"] = chaos_profile
 
-        response = await client.post(endpoint, json=payload)
+    try:
+        response = await client.post(endpoint, json=payload, headers=headers)
         print(
             f"{endpoint:8} | "
             f"chaos={chaos_profile or 'none':16} | "
@@ -92,6 +89,38 @@ async def send_request(
         print(f"{endpoint} | request failed: {exc}")
 
 
+async def wait_for_app(
+    client: httpx.AsyncClient,
+    timeout: float = 30.0,
+    poll_interval: float = 0.5,
+) -> None:
+    """Wait until the demo API responds 200 on /health."""
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    announced = False
+
+    while True:
+        try:
+            response = await client.get("/health")
+            if response.status_code == 200:
+                if announced:
+                    print(f"Service is ready at {client.base_url}.")
+                return
+        except httpx.HTTPError:
+            pass
+
+        if loop.time() >= deadline:
+            raise RuntimeError(
+                f"Timed out after {timeout:.0f}s waiting for {client.base_url}/health. "
+                "Check `docker compose logs demo-app`."
+            )
+
+        if not announced:
+            print(f"Waiting for {client.base_url}/health ...")
+            announced = True
+        await asyncio.sleep(poll_interval)
+
+
 async def run_traffic(total_requests: int, interval: float) -> None:
     endpoints = ["/ask", "/rag", "/agent"]
 
@@ -99,7 +128,8 @@ async def run_traffic(total_requests: int, interval: float) -> None:
         base_url=BASE_URL,
         timeout=30.0,
     ) as client:
-        # Reset any previously active chaos profile.
+        await wait_for_app(client)
+        # Reset any previously active global chaos profile.
         await client.post("/admin/chaos", json={"profile": None})
 
         for index in range(total_requests):
@@ -122,11 +152,6 @@ async def run_traffic(total_requests: int, interval: float) -> None:
                 endpoint = random.choice(endpoints)
 
             await send_request(client, endpoint, chaos_profile)
-
-            # Reset chaos after each request to avoid contaminating
-            # subsequent normal requests.
-            if chaos_profile:
-                await client.post("/admin/chaos", json={"profile": None})
 
             await asyncio.sleep(interval)
 

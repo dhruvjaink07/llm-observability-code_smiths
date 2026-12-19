@@ -97,13 +97,14 @@ class RequestState:
     cost_usd: float = 0.0
     tokens: int = 0
     tool_calls: Counter[str] = field(default_factory=Counter)
-    tool_name: str = ""
+    tool_call_counts: Counter[str] = field(default_factory=Counter)
     retry_loop: bool = False
     pending: list[Callable[[], None]] = field(default_factory=list)
 
 
 _state: ContextVar[RequestState | None] = ContextVar("request_state", default=None)
 _trace_is_kept: ContextVar[bool] = ContextVar("trace_is_kept", default=False)
+_tool_found: ContextVar[bool | None] = ContextVar("tool_found", default=None)
 
 
 class KeptTraceExemplarFilter(ExemplarFilter):
@@ -122,6 +123,8 @@ class KeptTraceExemplarFilter(ExemplarFilter):
 
 _configured = False
 _mcp_provider: TracerProvider | None = None
+_mcp_http_duration: Any = None
+_mcp_http_active: Any = None
 _logger: Any = None
 
 tracer = trace.get_tracer(SERVICE)
@@ -145,7 +148,7 @@ def setup(
     logger_provider: LoggerProvider | None = None,
 ) -> None:
     """Configure all three signals once. Tests pass in-memory replacements."""
-    global _configured, _logger, _mcp_provider
+    global _configured, _logger, _mcp_provider, _mcp_http_duration, _mcp_http_active
     if _configured:
         return
     _configured = True
@@ -172,6 +175,27 @@ def setup(
             exemplar_filter=KeptTraceExemplarFilter(),
         )
     )
+
+    if metric_reader is None:
+        mcp_meter_provider = MeterProvider(
+            metric_readers=[
+                PeriodicExportingMetricReader(
+                    OTLPMetricExporter(endpoint=otlp_endpoint, insecure=True),
+                    export_interval_millis=5_000,
+                )
+            ],
+            resource=Resource.create(_resource(MCP_SERVICE)),
+            exemplar_filter=KeptTraceExemplarFilter(),
+        )
+        atexit.register(mcp_meter_provider.shutdown)
+        mcp_meter = mcp_meter_provider.get_meter(MCP_SERVICE)
+        _mcp_http_duration = mcp_meter.create_histogram(
+            "http.server.request.duration", "s", "HTTP server request duration.",
+            explicit_bucket_boundaries_advisory=_LATENCY_BUCKETS,
+        )
+        _mcp_http_active = mcp_meter.create_up_down_counter(
+            "http.server.active_requests", "{request}", "Requests being served now.",
+        )
 
     if logger_provider is None:
         logger_provider = LoggerProvider(resource=Resource.create(_resource(SERVICE)))
@@ -356,10 +380,17 @@ class TelemetryMiddleware:
         headers = {
             key.decode("latin-1"): value.decode("latin-1") for key, value in scope["headers"]
         }
+        is_mcp = scope["path"].startswith("/mcp/")
         server_tracer = (
             _mcp_provider.get_tracer(MCP_SERVICE)
-            if scope["path"].startswith("/mcp/") and _mcp_provider is not None
+            if is_mcp and _mcp_provider is not None
             else tracer
+        )
+        active_instrument = (
+            _mcp_http_active if is_mcp and _mcp_http_active is not None else http_active
+        )
+        duration_instrument = (
+            _mcp_http_duration if is_mcp and _mcp_http_duration is not None else http_duration
         )
         state = RequestState()
         status = 500
@@ -372,7 +403,7 @@ class TelemetryMiddleware:
 
         state_token = _state.set(state)
         active_labels = {"http.request.method": method}
-        http_active.add(1, active_labels)
+        active_instrument.add(1, active_labels)
         start = time.perf_counter()
         try:
             with server_tracer.start_as_current_span(
@@ -382,9 +413,11 @@ class TelemetryMiddleware:
                     await self.app(scope, receive, send_with_status)
                 finally:
                     duration = time.perf_counter() - start
-                    _finish_request(span, state, scope, method, status, duration)
+                    _finish_request(
+                        span, state, scope, method, status, duration, duration_instrument
+                    )
         finally:
-            http_active.add(-1, active_labels)
+            active_instrument.add(-1, active_labels)
             _state.reset(state_token)
 
 
@@ -403,6 +436,7 @@ def _finish_request(
     method: str,
     status: int,
     duration: float,
+    duration_instrument: Any = None,
 ) -> None:
     state.route = _route_label(scope)
     if status == 429:
@@ -447,7 +481,7 @@ def _finish_request(
     try:
         for write in state.pending:
             write()
-        http_duration.record(duration, http_labels)
+        (duration_instrument or http_duration).record(duration, http_labels)
         if is_ai:
             ai_requests.add(
                 1,
@@ -457,8 +491,8 @@ def _finish_request(
                     "http.response.status_code": status,
                 },
             )
-        if mcp_calls:
-            mcp_calls_per_request.record(mcp_calls, {"gen_ai.tool.name": state.tool_name})
+        for tool_name, count in state.tool_call_counts.items():
+            mcp_calls_per_request.record(count, {"gen_ai.tool.name": tool_name})
     finally:
         _trace_is_kept.reset(kept_token)
 
@@ -519,7 +553,8 @@ def pipeline(
         if found:
             log_event(
                 "INFO", "pii_redacted", "PII removed from prompt telemetry",
-                route=route, kinds=",".join(sorted(found)),
+                route=route, prompt_version=state.prompt_version,
+                kinds=",".join(sorted(found)),
             )
         yield span
 
@@ -558,7 +593,8 @@ def retrieval(question: str) -> Iterator[Callable[[list[dict[str, str]], float],
                     "llm_obs.retrieval.result": result,
                 }
             )
-            route = _request_labels()["http.route"]
+            req_labels = _request_labels()
+            route = req_labels["http.route"]
             labels = {"http.route": route, "result": result}
             _record(lambda: retrieval_duration.record(duration, {"http.route": route}))
             _record(lambda: retrieval_results.add(1, labels))
@@ -570,6 +606,7 @@ def retrieval(question: str) -> Iterator[Callable[[list[dict[str, str]], float],
                     f"Retrieval degraded: result={result} duration={duration * 1000:.0f}ms "
                     f"top_score={top_score:.2f}",
                     route=route,
+                    prompt_version=req_labels["prompt.version"],
                     retrieval_result=result,
                     duration_ms=round(duration * 1000, 1),
                     top_score=round(top_score, 4),
@@ -622,10 +659,13 @@ def llm_call(
             output_tokens = result["output_tokens"]
             ttft = result["ttft_ms"] / 1000
             priced_as = model
-            cost = compute_cost(model, input_tokens, output_tokens)
-            if not cost:
+            cost = compute_cost(model, input_tokens, output_tokens, provider=provider)
+            if provider.lower() in {"mock", "demo", "ollama"} and cost == 0.0:
                 priced_as = PRICING_MODEL
                 cost = compute_cost(PRICING_MODEL, input_tokens, output_tokens) or 0.0
+            elif cost is None:
+                priced_as = "unpriced"
+                cost = 0.0
 
             state = _state.get()
             if state is not None:
@@ -653,7 +693,7 @@ def llm_call(
             _record(lambda: llm_cost_usd.add(cost, labels))
             _record(lambda: llm_cost_inr.add(cost * USD_INR_RATE, labels))
 
-        labels = dict(base)
+        labels = {**base, **_request_labels()}
         try:
             yield finish
         except Exception as exc:
@@ -665,6 +705,26 @@ def llm_call(
             _record(lambda: llm_duration.record(duration, labels))
 
 
+def observe_tool_result(tool_name: str, result: dict[str, Any]) -> None:
+    """Record whether an MCP tool found a match or returned a functional miss."""
+    if "found" not in result:
+        return
+    found = bool(result["found"])
+    _tool_found.set(found)
+    span = trace.get_current_span()
+    span.set_attribute("llm_obs.mcp.found", found)
+    if not found:
+        state = _state.get() or RequestState()
+        log_event(
+            "WARN",
+            "mcp_tool_not_found",
+            f"MCP tool {tool_name} returned found=false",
+            route=state.route,
+            prompt_version=state.prompt_version,
+            tool=tool_name,
+        )
+
+
 @contextmanager
 def tool_call(tool_name: str, payload: dict[str, Any]) -> Iterator[dict[str, str]]:
     """Span around an MCP tool call. Yields the headers that carry the trace."""
@@ -673,10 +733,11 @@ def tool_call(tool_name: str, payload: dict[str, Any]) -> Iterator[dict[str, str
     digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     key = f"{tool_name}:{digest}"
     state.tool_calls[key] += 1
-    state.tool_name = tool_name
+    state.tool_call_counts[tool_name] += 1
     attempt = state.tool_calls[key]
     start = time.perf_counter()
 
+    found_token = _tool_found.set(None)
     with tracer.start_as_current_span(
         f"execute_tool {tool_name}", kind=SpanKind.CLIENT
     ) as span:
@@ -699,6 +760,7 @@ def tool_call(tool_name: str, payload: dict[str, Any]) -> Iterator[dict[str, str
                 f"Runaway MCP retry loop: {tool_name} called {attempt} times "
                 "with identical arguments",
                 route=state.route,
+                prompt_version=state.prompt_version,
                 tool=tool_name,
                 mcp_calls=attempt,
             )
@@ -715,10 +777,14 @@ def tool_call(tool_name: str, payload: dict[str, Any]) -> Iterator[dict[str, str
                 "mcp_tool_failed",
                 f"MCP tool {tool_name} failed: {type(exc).__name__}: {exc}",
                 route=state.route,
+                prompt_version=state.prompt_version,
                 tool=tool_name,
             )
             raise
         finally:
+            if labels["outcome"] == "ok" and _tool_found.get() is False:
+                labels["outcome"] = "not_found"
+            _tool_found.reset(found_token)
             duration = time.perf_counter() - start
             _record(lambda: mcp_duration.record(duration, labels))
 
@@ -727,10 +793,44 @@ def tool_call(tool_name: str, payload: dict[str, Any]) -> Iterator[dict[str, str
 # Answer quality
 # ---------------------------------------------------------
 
+_REDACTED_MARKER = re.compile(r"\[REDACTED_[A-Z_]+\]")
+_RELEVANCE_SYNONYMS = {
+    "charged": "charge",
+    "charges": "charge",
+    "charging": "charge",
+    "twice": "duplicate",
+    "double": "duplicate",
+    "escalate": "escalation",
+    "escalated": "escalation",
+    "escalating": "escalation",
+    "refunds": "refund",
+    "refunded": "refund",
+    "refunding": "refund",
+    "plans": "plan",
+    "prices": "pricing",
+    "price": "pricing",
+    "tickets": "ticket",
+    "issues": "issue",
+    "queries": "query",
+    "resolve": "response",
+    "resolution": "response",
+}
+
+
 def _words(text: str) -> list[str]:
     return [
         word for word in re.findall(r"[a-z0-9]+", text.lower()) if word not in _STOPWORDS
     ]
+
+
+def _relevance_words(text: str) -> set[str]:
+    """Normalized content words for relevance scoring (ignores redaction tokens)."""
+    cleaned = _REDACTED_MARKER.sub(" ", text)
+    return {
+        _RELEVANCE_SYNONYMS.get(word, word)
+        for word in _words(cleaned)
+        if word not in {"reach", "pan", "email", "phone", "aadhaar", "card", "long", "take", "month"}
+    }
 
 
 def _phrases(text: str) -> set[tuple[str, str]]:
@@ -768,7 +868,7 @@ def observe_answer(
         context += " " + json.dumps(tool_result)
     state.outcome, groundedness = judge_answer(answer, context)
     state.groundedness = round(groundedness, 3)
-    relevance = _coverage(set(_words(state.question)), set(_words(answer)))
+    relevance = _coverage(_relevance_words(state.question), _relevance_words(answer))
 
     trace.get_current_span().set_attributes(
         {

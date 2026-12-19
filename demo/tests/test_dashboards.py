@@ -90,3 +90,34 @@ def test_at_most_two_bar_charts():
         if p.get("fieldConfig", {}).get("defaults", {}).get("custom", {}).get("drawStyle") == "bars"
     ]
     assert len(bars) <= 2, bars
+
+
+def test_v2_alerts_guard_v1_baseline_and_slo_excludes_422():
+    import yaml
+
+    parsed = yaml.safe_load(ALERTS)
+    rules = {
+        rule["uid"]: rule["data"][0]["model"]["expr"]
+        for group in parsed["groups"]
+        for rule in group["rules"]
+    }
+    for uid in ("cs-v2-cost", "cs-v2-quality"):
+        expr = rules[uid]
+        assert 'prompt_version="v1"}[1h])) >= 5' in expr, uid
+        assert "> 0" in expr, uid
+    assert 'outcome!="client_error"' in rules["cs-slo-burn"]
+    assert "cs-low-relevance" in rules
+    assert "[2-9][0-9]{3}" in rules["cs-pii-leak"]
+    assert "4[0-9]{3}" in rules["cs-pii-leak"]
+
+
+def test_dashboard_filters_and_pii_panel_regex():
+    by_id = {p["id"]: p for p in PANELS}
+    for target in by_id[19]["targets"]:
+        assert 'http_route=~"$route"' in target["expr"]
+        assert 'prompt_version=~"$prompt_version"' in target["expr"]
+    for target in by_id[12]["targets"]:
+        assert 'prompt_version=~"$prompt_version"' in target["expr"]
+        assert 'outcome!="client_error"' in target["expr"]
+    assert 'outcome!="client_error"' in by_id[9]["targets"][0]["expr"]
+    assert "[2-9][0-9]{3}" in by_id[56]["targets"][0]["expr"]

@@ -185,3 +185,140 @@ def test_exemplars_only_reference_kept_traces(client, spans, metric_reader):
     }
     assert flagged in trace_ids
     assert healthy not in trace_ids
+
+
+def test_rate_limit_preserves_prompt_version_and_counts_pii(client, spans, metric_reader):
+    question = f"Refund please, email {PII['email']}"
+    response = ask(client, "/ask", question=question, chaos="rate_limit", prompt_version="v2")
+    assert response.status_code == 429
+    server_span = root(spans, "/ask")
+    assert server_span.attributes["prompt.version"] == "v2"
+    assert server_span.attributes["llm_obs.outcome"] == "rate_limited"
+    pii_points = [
+        p for name, p in points(metric_reader) if name == "llm_obs.pii.redactions"
+    ]
+    assert any(
+        p.attributes.get("pii.kind") == "email" and p.value >= 1 for p in pii_points
+    )
+
+
+@pytest.mark.parametrize("question", traffic.QUESTIONS)
+@pytest.mark.parametrize("with_pii", [False, True])
+def test_normal_questions_are_ok_and_relevant_even_with_pii(client, spans, question, with_pii):
+    full_q = question + (traffic.PII_SUFFIX.format(**PII) if with_pii else "")
+    response = ask(client, "/rag", full_q)
+    assert response.status_code == 200
+    assert root(spans, "/rag").attributes["llm_obs.outcome"] == "ok"
+    pipeline_span = next(
+        s for s in spans.get_finished_spans() if s.name == "customer_support.rag"
+    )
+    assert pipeline_span.attributes["llm_obs.answer.relevance"] >= 0.3
+
+
+def test_non_request_logs_include_prompt_version(client, logs):
+    question = f"Refund please, email {PII['email']}"
+    ask(client, "/rag", question=question, chaos="poor_retrieval", prompt_version="v2")
+    ask(client, "/agent", chaos="mcp_retry_loop", prompt_version="v2")
+    for event_name in ("pii_redacted", "retrieval_degraded", "mcp_retry_loop"):
+        matching = [
+            r.log_record.attributes
+            for r in logs.get_finished_logs()
+            if r.log_record.attributes.get("event") == event_name
+        ]
+        assert matching, event_name
+        assert all(a.get("prompt_version") == "v2" for a in matching), event_name
+
+
+def test_unknown_paid_model_is_not_billed_as_gpt4o(spans):
+    with telemetry.llm_call("openai", "future-unlisted-model", "hi", "v1") as finish:
+        finish({"input_tokens": 100, "output_tokens": 50, "ttft_ms": 10.0, "answer": "ok"})
+    chat_span = next(
+        s for s in spans.get_finished_spans() if s.name == "chat future-unlisted-model"
+    )
+    from llm_obs import attributes as obs_attrs
+
+    assert chat_span.attributes["llm_obs.pricing.model"] == "unpriced"
+    assert chat_span.attributes[obs_attrs.LLM_OBS_COST_USD] == 0.0
+
+
+def test_llm_duration_includes_route_and_prompt_version(client, metric_reader):
+    ask(client, "/rag", prompt_version="v2")
+    dur_points = [
+        p
+        for name, p in points(metric_reader)
+        if name == "gen_ai.client.operation.duration"
+    ]
+    assert any(
+        p.attributes.get("http.route") == "/rag"
+        and p.attributes.get("prompt.version") == "v2"
+        for p in dur_points
+    )
+
+
+def test_mcp_tool_not_found_is_observed(client, spans, logs, metric_reader):
+    # Trigger a real call to lookup_policy with an unmatched topic.
+    import asyncio
+
+    async def call_unknown():
+        with telemetry.pipeline(
+            "invoke_agent test", "/agent", "v1", "shipping?", "u1", "s1"
+        ):
+            return await server.execute_mcp_tool("lookup_policy", {"topic": "shipping"})
+
+    result = asyncio.run(call_unknown())
+    assert result["found"] is False
+    tool_span = next(
+        s for s in spans.get_finished_spans() if s.name == "execute_tool lookup_policy"
+    )
+    assert tool_span.attributes["llm_obs.mcp.found"] is False
+    assert any(
+        r.log_record.attributes.get("event") == "mcp_tool_not_found"
+        for r in logs.get_finished_logs()
+    )
+    mcp_dur = [
+        p for name, p in points(metric_reader) if name == "llm_obs.mcp.tool.duration"
+    ]
+    assert any(p.attributes.get("outcome") == "not_found" for p in mcp_dur)
+
+
+def test_mcp_calls_per_request_splits_by_tool(metric_reader):
+    with telemetry.pipeline(
+        "invoke_agent test", "/agent", "v1", "help", "u1", "s1"
+    ):
+        with telemetry.tool_call("lookup_policy", {"topic": "refund"}):
+            pass
+        with telemetry.tool_call("lookup_pricing", {"tier": "pro"}):
+            pass
+        with telemetry.tool_call("lookup_pricing", {"tier": "basic"}):
+            pass
+
+    state = telemetry.RequestState()
+    # Check directly through a simulated request finish.
+    assert state.tool_call_counts == {}
+    # Call via pipeline + Middleware using a tiny ASGI app.
+    from starlette.applications import Starlette
+    from starlette.responses import JSONResponse
+    from starlette.routing import Route
+
+    async def endpoint(request):
+        with telemetry.pipeline("invoke_agent multi", "/agent", "v1", "help", "u1", "s1"):
+            with telemetry.tool_call("lookup_policy", {"topic": "refund"}):
+                pass
+            with telemetry.tool_call("lookup_pricing", {"tier": "pro"}):
+                pass
+            with telemetry.tool_call("lookup_pricing", {"tier": "basic"}):
+                pass
+        return JSONResponse({"ok": True})
+
+    mini = Starlette(routes=[Route("/agent", endpoint, methods=["POST"])])
+    mini.add_middleware(telemetry.TelemetryMiddleware)
+    with TestClient(mini) as tc:
+        assert tc.post("/agent").status_code == 200
+
+    counts = {
+        p.attributes["gen_ai.tool.name"]: p.sum
+        for name, p in points(metric_reader)
+        if name == "llm_obs.mcp.calls_per_request"
+    }
+    assert counts["lookup_policy"] >= 1
+    assert counts["lookup_pricing"] >= 2

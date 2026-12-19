@@ -386,3 +386,116 @@ def test_slow_rag_chaos(client):
 
     assert response.status_code == 200
     assert elapsed >= 2.0
+
+
+def test_mcp_lookup_policy_handles_charge_synonym(client):
+    response = client.post(
+        "/mcp/tools/lookup_policy",
+        json={"topic": "Why was I charged twice this month?"},
+    )
+    assert response.status_code == 200
+    assert response.json()["found"] is True
+    assert response.json()["title"] == "Billing Support SLA"
+
+
+@pytest.mark.parametrize(
+    ("question", "expected_tier"),
+    [
+        ("What is the Basic plan price?", "basic"),
+        ("What is Enterprise pricing?", "enterprise"),
+        ("What is the Pro pricing plan?", "pro"),
+    ],
+)
+async def test_agent_detects_pricing_tier(client, monkeypatch, question, expected_tier):
+    captured = {}
+
+    async def fake_execute_mcp_tool(tool_name, payload, **kwargs):
+        captured["tool_name"] = tool_name
+        captured["payload"] = payload
+        return {"found": True, "monthly_price": 19}
+
+    monkeypatch.setattr("demo.server.execute_mcp_tool", fake_execute_mcp_tool)
+    response = client.post("/agent", json=sample_payload(question=question))
+    assert response.status_code == 200
+    assert captured["tool_name"] == "lookup_pricing"
+    assert captured["payload"] == {"tier": expected_tier}
+
+
+async def test_agent_create_ticket_uses_question_when_issue_default(client, monkeypatch):
+    captured = {}
+
+    async def fake_execute_mcp_tool(tool_name, payload, **kwargs):
+        captured.update(payload)
+        return {"created": True, "ticket_id": "TKT-12345678"}
+
+    monkeypatch.setattr("demo.server.execute_mcp_tool", fake_execute_mcp_tool)
+    response = client.post(
+        "/agent",
+        json=sample_payload(question="Urgent: please escalate my ticket for alex@example.com"),
+    )
+    assert response.status_code == 200
+    assert "escalate my ticket" in captured["issue"].lower()
+    assert "alex@example.com" not in captured["issue"]
+    assert captured["priority"] == "urgent"
+
+
+def test_per_request_chaos_header_does_not_mutate_global(client):
+    response = client.post(
+        "/ask",
+        json=sample_payload(),
+        headers={"X-Chaos-Profile": "silent_bad"},
+    )
+    assert response.status_code == 200
+    assert response.json()["answer"] == ""
+    assert client.get("/health").json()["chaos_profile"] is None
+
+
+async def test_ollama_mode_counts_both_tokens_and_maps_http_errors(monkeypatch):
+    import httpx
+    from fastapi import HTTPException
+    from demo import server
+
+    monkeypatch.setattr(server, "LLM_MODE", "ollama")
+    monkeypatch.setattr(server, "MODEL_NAME", "llama3.2")
+
+    class _FakeResponse:
+        def __init__(self, status_code: int, body: dict):
+            self.status_code = status_code
+            self._body = body
+            self.request = httpx.Request("POST", "http://localhost:11434/api/generate")
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise httpx.HTTPStatusError(
+                    "upstream error", request=self.request, response=self
+                )
+
+        def json(self):
+            return self._body
+
+    class _FakeClient:
+        response = _FakeResponse(
+            200, {"response": "ok", "prompt_eval_count": 30, "eval_count": 12}
+        )
+
+        def __init__(self, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, *args, **kwargs):
+            return self.response
+
+    monkeypatch.setattr(server.httpx, "AsyncClient", _FakeClient)
+    result = await server._call_llm("hello", "v1")
+    assert result["tokens"] == 42
+    assert result["model"] == "llama3.2"
+
+    _FakeClient.response = _FakeResponse(503, {})
+    with pytest.raises(HTTPException) as exc_info:
+        await server._call_llm("hello", "v1")
+    assert exc_info.value.status_code == 503

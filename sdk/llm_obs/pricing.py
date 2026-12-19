@@ -38,20 +38,38 @@ _PRICING: dict[str, dict[str, float]] = {
 
 
 
-def compute_cost(model: str, input_tokens: int, output_tokens: int) -> float | None:
+_LOCAL_MODEL_PREFIXES = ("mock", "demo", "ollama")
+_LOCAL_MODEL_EXACT = frozenset({"llama3.2"})
+_PRICING_BY_LONGEST_PREFIX = tuple(
+    sorted(_PRICING.items(), key=lambda item: len(item[0]), reverse=True)
+)
+
+
+def compute_cost(
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    *,
+    provider: str | None = None,
+) -> float | None:
     """Return cost in USD, or None if the model is not in the pricing table."""
+    if provider and provider.lower() in _LOCAL_MODEL_PREFIXES:
+        return 0.0
+
     pricing = _PRICING.get(model)
 
     if pricing is None:
-        # Fallback: prefix match for snapshot-versioned model names.
-        for key, val in _PRICING.items():
+        # Fallback: match the longest prefix so e.g. gpt-4o-mini-2025-01-01
+        # matches gpt-4o-mini instead of gpt-4o.
+        for key, val in _PRICING_BY_LONGEST_PREFIX:
             if model.startswith(key):
                 pricing = val
                 break
 
     if pricing is None:
         # Mock/demo/local models do not incur provider API costs.
-        if model.lower().startswith(("mock", "demo", "ollama")):
+        model_lower = model.lower()
+        if model_lower.startswith(_LOCAL_MODEL_PREFIXES) or model_lower in _LOCAL_MODEL_EXACT:
             return 0.0
         return None
 

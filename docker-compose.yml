@@ -28,7 +28,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      LLM_MODE: mock
+      LLM_MODE: ${LLM_MODE:-mock}
       OTLP_ENDPOINT: http://otel-lgtm:4317
       # Mock and local models are free; price them as this model for cost panels.
       LLM_PRICING_MODEL: ${LLM_PRICING_MODEL:-gpt-4o}

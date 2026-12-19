@@ -44,3 +44,14 @@ def test_mock_demo_and_ollama_models_have_zero_cost() -> None:
 
 def test_unknown_model_still_returns_none() -> None:
     assert compute_cost("unknown-provider-model", 100, 100) is None
+
+
+def test_longest_prefix_prevents_mini_overbilling() -> None:
+    # Unlisted gpt-4o-mini snapshot must match gpt-4o-mini ($0.15/$0.60), not gpt-4o ($2.50/$10.00).
+    cost = compute_cost("gpt-4o-mini-2025-01-01", 1_000_000, 1_000_000)
+    assert cost == pytest.approx(0.75)
+
+
+def test_bare_ollama_model_and_local_provider_are_free() -> None:
+    assert compute_cost("llama3.2", 1000, 1000) == 0.0
+    assert compute_cost("custom-local:7b", 1000, 1000, provider="ollama") == 0.0

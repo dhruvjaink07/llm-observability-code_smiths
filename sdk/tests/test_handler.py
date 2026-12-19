@@ -200,3 +200,101 @@ def test_extract_model_from_invocation_params() -> None:
 
 def test_extract_model_fallback_unknown() -> None:
     assert _extract_model({}, {}) == "unknown"
+
+
+def test_llm_end_preserves_zero_and_none_tokens(
+    handler: LlmObsCallbackHandler, exporter: InMemorySpanExporter
+) -> None:
+    run_id = uuid4()
+    handler.on_llm_start(_openai_serialized("gpt-4o"), ["p"], run_id=run_id)
+    result = LLMResult(
+        generations=[[Generation(text="")]],
+        llm_output={"token_usage": {"prompt_tokens": 0, "input_tokens": 50, "completion_tokens": None}},
+    )
+    handler.on_llm_end(result, run_id=run_id)
+
+    span = exporter.get_finished_spans()[0]
+    assert span.attributes[attrs.GEN_AI_USAGE_INPUT_TOKENS] == 0
+    assert span.attributes[attrs.GEN_AI_USAGE_OUTPUT_TOKENS] == 0
+
+
+def test_llm_end_sums_batched_usage_metadata(
+    handler: LlmObsCallbackHandler, exporter: InMemorySpanExporter
+) -> None:
+    from langchain_core.messages import AIMessage
+    from langchain_core.outputs import ChatGeneration
+
+    run_id = uuid4()
+    handler.on_llm_start(_openai_serialized("gpt-4o-mini"), ["p1", "p2"], run_id=run_id)
+    result = LLMResult(
+        generations=[
+            [ChatGeneration(message=AIMessage(content="a", usage_metadata={"input_tokens": 10, "output_tokens": 5, "total_tokens": 15}))],
+            [ChatGeneration(message=AIMessage(content="b", usage_metadata={"input_tokens": 20, "output_tokens": 15, "total_tokens": 35}))],
+        ]
+    )
+    handler.on_llm_end(result, run_id=run_id)
+
+    span = exporter.get_finished_spans()[0]
+    assert span.attributes[attrs.GEN_AI_USAGE_INPUT_TOKENS] == 30
+    assert span.attributes[attrs.GEN_AI_USAGE_OUTPUT_TOKENS] == 20
+
+
+def test_retriever_span_created_standalone_and_error(
+    handler: LlmObsCallbackHandler, exporter: InMemorySpanExporter
+) -> None:
+    class _Doc:
+        page_content = "refund policy text"
+
+    run_id = uuid4()
+    handler.on_retriever_start({"name": "KB"}, "refund?", run_id=run_id)
+    handler.on_retriever_end([_Doc()], run_id=run_id)
+
+    err_id = uuid4()
+    handler.on_retriever_start({"name": "KB"}, "broken?", run_id=err_id)
+    handler.on_retriever_error(RuntimeError("index offline"), run_id=err_id)
+
+    spans = exporter.get_finished_spans()
+    assert len(spans) == 2
+    assert spans[0].name == "retriever.KB"
+    assert spans[0].attributes[attrs.LLM_OBS_RETRIEVED_CONTEXT] == "refund policy text"
+    assert spans[0].attributes["llm_obs.retrieval.document_count"] == 1
+    assert spans[1].status.status_code == StatusCode.ERROR
+
+
+def test_redact_content_redacts_exception_pii(
+    tracer, exporter: InMemorySpanExporter
+) -> None:
+    handler = LlmObsCallbackHandler(tracer=tracer, redact_content=True)
+    run_id = uuid4()
+    handler.on_llm_start(_openai_serialized(), ["secret"], run_id=run_id)
+    handler.on_llm_error(ValueError("bad user alex@example.com PAN ABCDE1234F"), run_id=run_id)
+
+    span = exporter.get_finished_spans()[0]
+    raw_json = span.to_json()
+    assert "alex@example.com" not in raw_json
+    assert "ABCDE1234F" not in raw_json
+    assert "[REDACTED_EMAIL]" in raw_json
+    assert "[REDACTED_PAN]" in raw_json
+
+
+def test_cross_thread_end_does_not_raise(
+    handler: LlmObsCallbackHandler, exporter: InMemorySpanExporter
+) -> None:
+    import threading
+
+    run_id = uuid4()
+    handler.on_llm_start(_openai_serialized(), ["p"], run_id=run_id)
+    errors: list[BaseException] = []
+
+    def finish() -> None:
+        try:
+            handler.on_llm_end(_llm_result(), run_id=run_id)
+        except BaseException as exc:
+            errors.append(exc)
+
+    thread = threading.Thread(target=finish)
+    thread.start()
+    thread.join()
+
+    assert errors == []
+    assert len(exporter.get_finished_spans()) == 1
