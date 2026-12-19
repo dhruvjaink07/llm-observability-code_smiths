@@ -1,44 +1,8 @@
 # LLM Observability Starter Kit
 
-### Prerequisites
-
-- Docker Desktop
-- Python 3.11+
-- Git
-
-### 1. Configure environment variables (optional)
-
-`LLM_MODE=mock` is enabled by default so no OpenAI API key is required. Optionally copy `.env.example`:
-
-```bash
-cp .env.example .env
-```
-
-### 2. Start the stack
-
-```bash
-docker compose up --build -d
-```
-
-*(If local Docker hits a TLS proxy during build, run `DOCKER_BUILDKIT=0 docker compose build`.)*
-
-This starts the lightweight `grafana/otel-lgtm` stack and the offline `demo-app` (`http://localhost:8000`).
-
-### 3. Generate traffic & explore Grafana
-
-```bash
-uv run python demo/demo/traffic.py --requests 100 --interval 0.2
-```
-
-Open Grafana at **http://localhost:3000** (`admin` / `admin`) or Swagger API docs at **http://localhost:8000/docs**. The dashboard is at **http://localhost:3000/d/llm-observability**.
-
-To inject a known fault (the traffic simulator adds them at random), run `uv run python demo/demo/fault.py all`, or name one, such as `slow_rag`.
-
-For a detailed walkthrough, see [docs/demo-guide.md](docs/demo-guide.md). For the dashboard, alerts, sampling, PII masking and fault investigation, see [docs/observability.md](docs/observability.md).
 
 ## What is implemented
 
-- **Customer-support AI app** (`demo/demo/server.py`): `/ask`, `/rag`, `/agent`, `/mcp/tools/*`, `/admin/chaos`; W3C `traceparent` propagation across the `customer-support-demo` → `customer-support-mcp` boundary; deterministic mock/Ollama/OpenAI modes.
 - **OpenTelemetry instrumentation** (`sdk/llm_obs/` + `demo/demo/telemetry.py`): distributed traces, bounded-cardinality RED/TTFT/token/cost/retrieval/answer-quality/MCP metrics, trace-correlated structured logs, exemplars linking metric points to kept traces.
 - **Quality judging**: per-request outcome (`ok`, `empty_answer`, `no_answer`, `ungrounded`, `rate_limited`, `client_error`, `error`), groundedness and answer relevance; silent HTTP 200 failures are classified instead of hidden.
 - **PII protection**: two redaction layers (SDK before export + OpenTelemetry Collector), salted user/session pseudonyms, `llm_obs.pii.redacted` span counts and `pii_redacted` logs; raw-PII log check panel.
