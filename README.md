@@ -1,4 +1,4 @@
-<img width="1262" height="677" alt="image" src="https://github.com/user-attachments/assets/d1bf74b8-ddba-4330-87f3-4f3cf483a34a" /># LLM Observability Starter Kit
+# LLM Observability Starter Kit
 
 ## Issues monitored — screenshots (2 per issue)
 
